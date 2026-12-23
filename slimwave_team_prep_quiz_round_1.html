@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SlimWave Team Prep Quiz | Round 1</title>
+<style>
+  :root {
+    --navy: #0D253E;
+    --navy-light: #163A5F;
+    --teal: #0F766E;
+    --teal-soft: #CCFBF1;
+    --sky: #E0F2FE;
+    --bg: #F4F7FA;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --basics: #0284C7;
+    --inter: #0F766E;
+    --hard: #B45309;
+    --cross: #6D28D9;
+    --danger: #DC2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(13,37,62,0.18);
+  }
+  .header-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    background: var(--teal);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    font-size: 12px;
+    color: #CBD5E1;
+  }
+  .round-pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  main {
+    flex: 1;
+    max-width: 820px;
+    width: 100%;
+    margin: 24px auto;
+    padding: 0 16px 40px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 4px 18px rgba(15,23,42,0.05);
+  }
+  .welcome-title {
+    font-size: 24px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .welcome-sub {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin-bottom: 22px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .info-box {
+    background: var(--bg);
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box .num {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .info-box .lbl {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  label.field-label {
+    display: block;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  select.member-select {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    margin-bottom: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  select.member-select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15,118,110,0.12);
+  }
+  .section-preview {
+    background: var(--sky);
+    border-left: 4px solid var(--navy);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--navy);
+    display: none;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.08s, background 0.15s, opacity 0.15s;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn-primary {
+    background: var(--teal);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #0D625B; }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-secondary {
+    background: #E2E8F0;
+    color: var(--navy);
+  }
+  .btn-secondary:hover { background: #CBD5E1; }
+  .btn-navy {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-navy:hover { background: var(--navy-light); }
+  .btn-block { width: 100%; }
+
+  /* Progress & Quiz Header */
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--navy));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .tier-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .badge-Basics { background: var(--basics); }
+  .badge-Intermediate { background: var(--inter); }
+  .badge-Hard { background: var(--hard); }
+  .badge-Cross-Section { background: var(--cross); }
+  .topic-tag {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .q-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 18px;
+    line-height: 1.45;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 13px 15px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    background: #fff;
+  }
+  .opt:hover {
+    border-color: var(--teal);
+    background: #F0FDFA;
+  }
+  .opt.selected {
+    border-color: var(--navy);
+    background: var(--sky);
+    box-shadow: 0 0 0 2px rgba(13,37,62,0.1);
+  }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .opt.selected .opt-letter {
+    background: var(--navy);
+    color: #fff;
+  }
+  .opt-text {
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .nav-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #E2E8F0;
+  }
+  .dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid #CBD5E1;
+    background: #fff;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dot.answered {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+  .dot.current {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .warn-msg {
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+    display: none;
+  }
+  /* Submitted Screen */
+  .done-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-weight: 900;
+  }
+  .done-box {
+    text-align: center;
+  }
+  .done-box h2 {
+    color: var(--navy);
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .done-box p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 520px;
+    margin: 0 auto 18px;
+  }
+  .status-banner {
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 14px;
+    margin: 16px auto;
+    max-width: 540px;
+    text-align: left;
+  }
+  .status-ok {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #065F46;
+  }
+  .status-warn {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    color: #92400E;
+  }
+  .fallback-code {
+    width: 100%;
+    max-width: 540px;
+    height: 82px;
+    margin: 10px auto 12px;
+    padding: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #F8FAFC;
+    display: block;
+    resize: none;
+  }
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2.5px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hidden { display: none !important; }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 16px;
+  }
+  @media (max-width: 520px) {
+    .card { padding: 20px 16px; }
+    .q-text { font-size: 16.5px; }
+    .btn { padding: 11px 16px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-badge">SLIMWAVE</span>
+      <div>
+        <h1>Smart Glass Matrix — Team Prep Quiz</h1>
+        <p>EECE 30 · MTHG102 · Cairo University</p>
+      </div>
+    </div>
+    <span class="round-pill">Round 1 · Untimed</span>
+  </div>
+</header>
+
+<main>
+  <!-- START SCREEN -->
+  <section id="screen-start" class="card">
+    <h2 class="welcome-title">Ready to test your section?</h2>
+    <p class="welcome-sub">
+      Select your name below to launch your personalized 20-question English MCQ quiz.
+      Take your time — <strong>there is no timer in Round 1</strong>.
+      When you submit, your responses go directly to Kareem for personalized coaching feedback.
+    </p>
+
+    <div class="info-grid">
+      <div class="info-box"><div class="num">6</div><div class="lbl">Basics (Core Facts)</div></div>
+      <div class="info-box"><div class="num">6</div><div class="lbl">Intermediate (Depth)</div></div>
+      <div class="info-box"><div class="num">5</div><div class="lbl">Hard (Judge Level)</div></div>
+      <div class="info-box"><div class="num">3</div><div class="lbl">Cross-Section Links</div></div>
+    </div>
+
+    <label for="memberSelect" class="field-label">Select Your Name</label>
+    <select id="memberSelect" class="member-select">
+      <option value="">-- Choose your name from the team list --</option>
+    </select>
+
+    <div id="sectionPreview" class="section-preview"></div>
+
+    <button id="startBtn" class="btn btn-primary btn-block" disabled>Start My 20-Question Quiz →</button>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="screen-quiz" class="card hidden">
+    <div class="quiz-meta">
+      <span id="metaStudent">Student</span>
+      <span id="metaAnswered">0 / 20 answered</span>
+    </div>
+    <div class="progress-wrap">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <div class="tier-row">
+      <span id="levelBadge" class="badge badge-Basics">Basics</span>
+      <span id="topicTag" class="topic-tag">Topic</span>
+    </div>
+
+    <div id="questionText" class="q-text"></div>
+    <div id="optionsContainer" class="options"></div>
+
+    <div class="nav-row">
+      <button id="prevBtn" class="btn btn-secondary">← Previous</button>
+      <button id="nextBtn" class="btn btn-navy">Next →</button>
+      <button id="submitBtn" class="btn btn-primary hidden">Submit Quiz ✓</button>
+    </div>
+    <div id="warnMsg" class="warn-msg"></div>
+
+    <div id="navDots" class="nav-dots"></div>
+  </section>
+
+  <!-- SUBMITTED SCREEN -->
+  <section id="screen-done" class="card done-box hidden">
+    <div class="done-icon">✓</div>
+    <h2>Submission Received!</h2>
+    <p id="doneLead">
+      Great job completing Round 1! Your answers have been recorded.
+      <strong>Kareem will review your breakdown and send you personalized feedback</strong> on what to focus on before Round 2 (timed defense!).
+    </p>
+    <div id="submitStatus" class="status-banner status-ok">Sending your results to Kareem's sheet…</div>
+    <div id="fallbackWrap" class="hidden">
+      <textarea id="fallbackCode" class="fallback-code" readonly></textarea>
+      <button id="copyFallbackBtn" class="btn btn-navy">Copy Result Code for Kareem</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  SlimWave Research Team · Judging Day Prep · Round 1 Diagnostic (No Timer)
+</footer>
+
+<script>
+// ============================================================================
+// ⚙️ SETUP FOR KAREEM:
+// Paste your deployed Google Apps Script Web App URL inside the quotes below.
+// Example: const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+// ============================================================================
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzltgoZXh73sEl-eP7vbEs8XLk2Y44F4Mgan5xWiDwO_1_b5ChQtvHhzIhXehUn9rI/exec";
+
+const QUIZ_DATA = {"roster": [{"name": "Kareem Yasser", "quizKey": "math_methodology", "role": "Mathematical Modeling & Methodology"}, {"name": "Kerolous Samir", "quizKey": "math_methodology", "role": "Mathematical Modeling & Methodology"}, {"name": "Saif Adly", "quizKey": "abstract_problem", "role": "Abstract & Problem Definition"}, {"name": "Pola Nathan", "quizKey": "literature_review", "role": "Literature Review"}, {"name": "Youssif Nader", "quizKey": "future_work", "role": "Future Work & Validation Roadmap"}, {"name": "Mohamed Moamer", "quizKey": "scenarios", "role": "Numerical Scenarios (Stages 1–5)"}, {"name": "Walid Anwar", "quizKey": "scenarios", "role": "Numerical Scenarios (Stages 1–5)"}, {"name": "Hager Ismail", "quizKey": "conclusion", "role": "Conclusion"}], "quizzes": {"abstract_problem": {"title": "Abstract & Problem Definition (Sections 1 & 2)", "members": ["Saif Adly"], "questions": [{"level": "Basics", "topic": "Core Problem", "q": "Why do continuous metallic Low-E window films severely degrade indoor wireless reception?", "options": ["Their PET substrate absorbs radio-frequency energy through dielectric heating above 2 GHz.", "Their acrylic adhesive turns opaque to microwaves after wet-lamination curing.", "They physically shift the glass thickness to a quarter-wavelength trap at both Wi-Fi and 5G bands.", "Their free-electron conductivity creates an impedance mismatch at microwave frequencies, attenuating signals by over 30 dB."], "judgeTip": "Tell the judge: the same free electrons that reflect long-wave infrared heat also reflect microwaves, causing >30 dB loss under Woltersdorff's thin-film relation.", "answer": 3, "num": 1}, {"level": "Basics", "topic": "Target Frequency Bands", "q": "Which two wireless frequency bands regulated by Egypt's NTRA are targeted for transmission recovery in this study?", "options": ["1.8 GHz 4G LTE and 5.8 GHz unlicensed Wi-Fi.", "2.4 GHz Wi-Fi ISM and 28 GHz mmWave 5G.", "900 MHz GSM and 5.0 GHz enterprise WLAN.", "2.4 GHz Wi-Fi ISM (2.40–2.4835 GHz) and 3.5 GHz 5G NR Band n78 (3.40–3.60 GHz)."], "judgeTip": "Point to NTRA's spectrum priorities: 2.4 GHz carries indoor Wi-Fi/BLE/IoT, while 3.5 GHz (n78) is Egypt's primary mid-band 5G NR outdoor-to-indoor layer.", "answer": 3, "num": 2}, {"level": "Basics", "topic": "Coating Budget Definition", "q": "What is the coating budget (η) defined in this paper, and what maximum limit is enforced?", "options": ["The maximum percentage of glass thickness etched during installation, limited to η ≤ 10.0%.", "The fraction of conductive Low-E area removed by slots, limited to η ≤ 5.0%.", "The fraction of visible light blocked by the metallic film, limited to η ≤ 4.0%.", "The financial cost ratio of plotter cutting relative to laser ablation, limited to η ≤ 5.0%."], "judgeTip": "η = A_slot / D_cell². Keeping η ≤ 5.0% ensures the window retains ~95% of its radiative insulation benefit; Design C uses η = 4.00%.", "answer": 1, "num": 3}, {"level": "Basics", "topic": "Bare Glass U-Value", "q": "What is the estimated thermal transmittance (U-value) of standard monolithic 6 mm bare clear float glass in the study?", "options": ["0.84 W/(m²·K)", "3.35 W/(m²·K)", "5.74 W/(m²·K)", "3.46 W/(m²·K)"], "judgeTip": "Remember the three anchor U-values: Bare glass = 5.74, Solid Low-E = 3.35, and Design C = 3.46 W/(m²·K) (95.4% retention). 0.84 is emissivity, not U-value!", "answer": 2, "num": 4}, {"level": "Basics", "topic": "Study Scope", "q": "How is the scope of the SlimWave research report explicitly categorized?", "options": ["A factory-certified IGU hardware validation tested in a thermal hot-box chamber.", "An experimental field trial measured across office towers in New Administrative Capital.", "A commercial product datasheet validated by NTRA antenna testing.", "A numerical study using analytical-numerical modeling and statistical tolerance analysis (no lab measurements performed)."], "judgeTip": "Be completely transparent with judges: this is strictly a numerical study; physical cutting and VNA/ASTM measurements are prioritized in Future Work.", "answer": 3, "num": 5}, {"level": "Basics", "topic": "Headline Recovery Numbers", "q": "At normal incidence on 6 mm clear glass, how much transmission does Design C achieve at 2.4 GHz and 3.5 GHz?", "options": ["-8.70 dB at 2.4 GHz and -7.99 dB at 3.5 GHz.", "-1.92 dB at 2.4 GHz and -2.85 dB at 3.5 GHz.", "-35.45 dB at 2.4 GHz and -32.88 dB at 3.5 GHz.", "-9.95 dB at 2.4 GHz and -10.74 dB at 3.5 GHz."], "judgeTip": "Those are +25.50 dB (2.4 GHz) and +22.14 dB (3.5 GHz) recoveries over solid Low-E (-35.45 / -32.88 dB), though still ~8 dB below bare glass.", "answer": 3, "num": 6}, {"level": "Intermediate", "topic": "Nano-Ceramic Trade-off", "q": "Why are non-metallic nano-ceramic window films rejected as a complete solution to the Low-E vs. RF conflict?", "options": ["They block 3.5 GHz 5G NR signals while transmitting only 2.4 GHz Wi-Fi.", "They cannot be applied to existing single-pane windows via wet lamination.", "They pass RF signals cleanly (~ -1.9 to -2.9 dB), but their high LWIR emissivity (ε ≈ 0.78) sacrifices ~93% of the U-value reduction of metallic Low-E.", "They degrade solar heat gain more severely than uncoated clear float glass."], "judgeTip": "Commercial-A nano-ceramic only lowers U from 5.74 to 5.58 W/(m²·K) (6.9% thermal retention), compared to 3.35 for solid metallic Low-E.", "answer": 2, "num": 7}, {"level": "Intermediate", "topic": "Sheet Resistance Range", "q": "What commercial sheet resistance (Rs) range is typical for silver-based Low-E window films, and what baseline value does this study use?", "options": ["Typically 1.5–5.0 Ω/sq; the study uses a baseline of Rs = 2.5 Ω/sq.", "Typically 50–100 Ω/sq; the study uses a baseline of Rs = 376.73 Ω/sq.", "Typically 10–25 Ω/sq; the study uses a baseline of Rs = 15 Ω/sq.", "Typically 0.1–0.5 Ω/sq; the study uses a baseline of Rs = 0.25 Ω/sq."], "judgeTip": "Lower Rs reflects infrared better (ε_film ≈ 0.08) but blocks microwaves harder. 376.73 Ω is free-space wave impedance Z₀, not film sheet resistance.", "answer": 0, "num": 8}, {"level": "Intermediate", "topic": "Alternatives Rejected", "q": "What are the main drawbacks of replacing windows with factory-sealed laser-patterned IGUs or adding active indoor DAS/repeaters?", "options": ["IGUs cannot transmit 2.4 GHz Wi-Fi, while active DAS violates Egyptian building codes.", "IGU replacement causes structural/crane disruption, while active DAS adds continuous power consumption, backhaul cabling, and RF maintenance.", "Both alternatives exceed the 5% coating budget limit defined by ASTM C1371.", "IGUs require wet lamination every summer, while active DAS lowers the glass U-value."], "judgeTip": "Emphasize why a passive retrofit PET film wins economically and practically for existing buildings in Cairo and Alexandria.", "answer": 1, "num": 9}, {"level": "Intermediate", "topic": "Emissivity Shift", "q": "By applying a commercial metallic Low-E film onto clear float glass, how does the room-facing LWIR emissivity change?", "options": ["It stays constant at 0.84 because heat transfer is purely conductive.", "It rises from ε_glass = 0.08 to ε_film ≈ 0.84.", "It drops from ε_glass = 0.78 to ε_film ≈ 0.11.", "It drops from ε_glass = 0.84 to ε_film ≈ 0.08."], "judgeTip": "This sharp drop in long-wave infrared (8–14 µm) emissivity is what cuts the single-pane U-value from 5.74 down to 3.35 W/(m²·K).", "answer": 3, "num": 10}, {"level": "Intermediate", "topic": "Egyptian Energy Standards", "q": "Which Egyptian regulatory frameworks are cited as motivating reduced building-envelope cooling loads?", "options": ["IEEE 802.11ax and NTRA ISM allocations.", "EN 673 and ASTM E903.", "ITU-R P.2040-4 and 3GPP Band n78.", "ECP 305/306 (Egyptian Energy Efficiency Building Codes) and the Green Pyramid Rating System (GPRS)."], "judgeTip": "Keep the roles clear: ECP/GPRS drive thermal efficiency in hot-arid climates; NTRA governs 2.4 GHz and 3.5 GHz RF spectrum; EN 673/ASTM/ITU are modeling & test standards.", "answer": 3, "num": 11}, {"level": "Intermediate", "topic": "Residual Gap to Bare Glass", "q": "When judges ask whether Design C behaves like a 'lossless' or 'invisible' window to RF, what is the accurate answer?", "options": ["Yes — at 2.4 GHz it transmits better than bare glass, though 3.5 GHz lags by 10 dB.", "Yes — it completely eliminates insertion loss across 1–5 GHz.", "No — it improves only 2.4 GHz while leaving 3.5 GHz blocked below -30 dB.", "No — it delivers a large recovery (+25.5 / +22.1 dB vs. solid Low-E), but still sits ~8 dB below uncoated bare glass."], "judgeTip": "Never oversell to judges! Saying 'large recovery, not a low-loss window (~8 dB below bare glass)' earns immediate credibility.", "answer": 3, "num": 12}, {"level": "Hard", "topic": "Why 8 dB Loss Remains", "q": "Why is there still roughly an 8 dB insertion loss compared to bare glass even after adding the cross-shaped slots?", "options": ["Because the strict coating budget (η = 4.00% ≤ 5.0%) leaves 96% of the conductive metallic sheet intact, forcing a single cross-slot geometry to compromise between both bands.", "Because the drag-knife leaves jagged edges that were modeled as an extra 8 dB penalty.", "Because the 25 µm acrylic PSA adhesive reflects 8 dB of power back toward the base station.", "Because ITU-R P.2040-4 float glass alone introduces 8 dB of dielectric absorption at 2.4 GHz."], "judgeTip": "Bare 6 mm glass loses only 1.92 dB (2.4 GHz) and 2.85 dB (3.5 GHz). The extra ~8 dB comes from keeping 96% of the metal to preserve insulation.", "answer": 0, "num": 13}, {"level": "Hard", "topic": "Design C Thermal Metric", "q": "How is the 95.4% thermal retention percentage calculated from the three U-values in the abstract?", "options": ["(5.74 − 3.46) / (5.74 − 3.35) × 100% = 95.4%.", "(1 − 0.04) × 100% = 96.0%.", "3.35 / 3.46 × 100% = 96.8%.", "3.46 / 5.74 × 100% = 60.3%."], "judgeTip": "It measures what fraction of the unslotted Low-E film's U-value reduction (5.74 − 3.35 = 2.39 W/m²·K) is retained by Design C (5.74 − 3.46 = 2.28 W/m²·K).", "answer": 0, "num": 14}, {"level": "Hard", "topic": "LWIR Wavelength Band", "q": "In hot-arid building envelopes, what wavelength range corresponds to the long-wave infrared (LWIR) radiative heat transfer targeted by Low-E coatings?", "options": ["0.38–0.78 µm.", "1–5 GHz.", "85–125 mm.", "8–14 µm."], "judgeTip": "Note the massive scale separation: LWIR is 8–14 µm, whereas 2.4/3.5 GHz microwaves are 85.7–125 mm (~10,000× longer!). That's why sub-mm slots stay mostly 'closed' to heat.", "answer": 3, "num": 15}, {"level": "Hard", "topic": "Woltersdorff Relation Context", "q": "Under the classical Woltersdorff thin-film relation referenced in Section 2.2, what property directly causes >30 dB insertion loss in a continuous Low-E sheet?", "options": ["Its high relative permittivity (ε' = 6.31) matching air perfectly.", "Its very high thermal conductivity relative to PET.", "Its large physical thickness (~15 mm) causing quarter-wave cancellation.", "Its very low sheet resistance (Rs ≈ 2.5 Ω/sq) compared to free-space impedance (Z₀ ≈ 376.73 Ω)."], "judgeTip": "Because Rs (2.5 Ω) ≪ Z₀ (376.73 Ω), the film acts almost like a short circuit (large shunt admittance Gs = 1/Rs = 0.4 S) across incident microwave fields.", "answer": 3, "num": 16}, {"level": "Hard", "topic": "Design Margin Rationale", "q": "Why did the team select η = 4.00% instead of pushing right up to the maximum allowed coating budget of η = 5.0%?", "options": ["Because η = 5.0% causes severe grating lobes in air at 2.4 GHz.", "Because drag-knife plotters cannot cut slots wider than 0.60 mm.", "Because η = 5.0% drops thermal retention below 50%.", "It preserves a 1.0% safety margin below the 5.0% cap for fabrication tolerances while still passing the ≥ 0.50 mm cut-width constraint."], "judgeTip": "Great engineering judgment: widening from 4% to 5% only gains +0.57 / +0.40 dB, so staying at 4% leaves room for blade kerf wear (99.9% compliance in Monte Carlo!).", "answer": 3, "num": 17}, {"level": "Cross-Section", "topic": "Math Link: ABCD & ITU-R", "q": "Which two modeling methods are coupled together to produce the headline transmission figures quoted in the Abstract?", "options": ["A lossy 2×2 ABCD transfer-matrix cascade (using ITU-R P.2040-4 glass properties) and a Floquet Method-of-Moments (MoM) solver.", "A 1D heat-equation solver and an analytical Woltersdorff approximation.", "A commercial HFSS simulation and a ray-tracing urban propagation model.", "A finite-difference time-domain (FDTD) solver and a lumped equivalent-circuit formula."], "judgeTip": "Link back to Kareem & Kerolous's section: ABCD handles the continuous dielectric layers (glass, PSA, PET); Floquet MoM solves the periodic slotted coating.", "answer": 0, "num": 18}, {"level": "Cross-Section", "topic": "Manufacturing Link: Minimum Cut", "q": "Which fabrication constraint links the problem definition's 'low-cost retrofit' goal directly to the optimization grid search?", "options": ["A minimum PET substrate thickness of 5.0 mm.", "A minimum drag-knife slot width of Ws ≥ 0.50 mm (Design C achieves 0.590 mm).", "A maximum laser pulse duration of 10 picoseconds.", "A maximum unit-cell period of 10.0 mm."], "judgeTip": "That 0.50 mm floor is what prevents ultra-narrow laser-only kerfs and keeps the design feasible for a low-cost CNC vinyl/film plotter.", "answer": 1, "num": 19}, {"level": "Cross-Section", "topic": "Monte Carlo Link: Thermal Stability", "q": "Even under realistic manufacturing tolerances in Stage 5, how consistently does Design C satisfy the 5.0% coating-budget ceiling?", "options": ["99.9% of 1,000 Monte Carlo samples (999/1,000) stay at or below η = 5.0%.", "78.5% of samples stay below 5.0%.", "50.0% of samples stay below 5.0%.", "91.0% of samples stay below 5.0%."], "judgeTip": "Don't confuse the two numbers: 99.9% is coating-budget compliance (η ≤ 5.0%), while 91.0% is strict dual-band RF yield (|S21| ≥ -11.0 dB).", "answer": 0, "num": 20}]}, "literature_review": {"title": "Literature Review & Gap Analysis (Section 3)", "members": ["Pola Nathan"], "questions": [{"level": "Basics", "topic": "Pioneering Authors", "q": "Who pioneered the concept of patterning conductive window coatings with band-pass cross-dipole apertures to pass wireless signals?", "options": ["Kiani et al. (2006–2011).", "Y. Wei et al. (2026).", "Chueca et al. (2023).", "Abdeen et al. (2026)."], "judgeTip": "Kiani et al. [4],[5] established cross-dipole bandpass FSS on energy-saving glass for GSM/Wi-Fi, though with unconstrained ~10–18% budgets on rigid glass.", "answer": 0, "num": 1}, {"level": "Basics", "topic": "Literature Time Span", "q": "What publication time span is synthesized in Table 1's Comparative Gap Matrix?", "options": ["1990–2020 (5 prior studies).", "2006–2026 (9 landmark prior studies plus This Work).", "2018–2026 (6 prior studies).", "2000–2024 (12 prior studies)."], "judgeTip": "Knowing the exact span (2006–2026) and count (9 prior works vs. This Work) shows total mastery of your section.", "answer": 1, "num": 2}, {"level": "Basics", "topic": "Primary Substrate Gap", "q": "What substrate architecture is used in almost all prior Low-E FSS studies compared to SlimWave?", "options": ["Multi-layer ceramic tiles, whereas SlimWave uses double-glazed IGUs.", "Rigid factory-coated glass panes or sealed IGUs, whereas SlimWave uses a retrofit PET Low-E film.", "Flexible silicone rubber sheets, whereas SlimWave uses rigid float glass.", "Copper-clad FR-4 PCBs, whereas SlimWave uses ITO-coated glass."], "judgeTip": "That's the #1 practical gap: prior work replaces windows or laser-scribes rigid glass; SlimWave retrofits existing windows with a wet-laminated PET film.", "answer": 1, "num": 3}, {"level": "Basics", "topic": "Dominant Modeling Tools in Literature", "q": "Which type of software did most prior studies (2017–2026) rely on, unlike SlimWave's compact linear system?", "options": ["Simple optical ray-tracing packages.", "Commercial full-wave EM packages (such as CST Studio, HFSS, or FEM solvers).", "Hand-drawn Smith charts without computer code.", "Computational fluid dynamics (CFD) tools only."], "judgeTip": "SlimWave's self-contained ABCD + Floquet MoM solver runs cleanly without expensive commercial full-wave licenses.", "answer": 1, "num": 4}, {"level": "Basics", "topic": "Y. Wei et al. (2026)", "q": "What conductive coating material and target frequency band were used by Y. Wei et al. (2026)?", "options": ["Fluorine-doped tin oxide (FTO) targeting broadband sub-6 GHz.", "Carbon nanotube ink targeting 2.4/5.0 GHz Wi-Fi.", "Silver Low-E PET film targeting dual-band 2.4/3.5 GHz.", "Indium tin oxide (ITO) film on glass targeting a narrow passband around 5.35–5.40 GHz."], "judgeTip": "Remember the 3 gaps in Wei et al. (2026): expensive ITO, single narrowband (5.35–5.40 GHz), and no thermal U-value verification or retrofit compatibility.", "answer": 3, "num": 5}, {"level": "Basics", "topic": "Abdeen et al. (Oct. 2026)", "q": "How did Abdeen et al. (Oct. 2026) pattern their commercial FTO Low-E glazing prototype?", "options": ["A single-layer PET film was cut with a CNC vinyl drag-knife plotter.", "A non-metallic nano-ceramic film was laminated onto single-pane glass.", "Wet photolithography was applied to a 50 µm acrylic sheet.", "Both cavity-facing coatings of a laboratory IGU were patterned using a laboratory UV laser in a two-scale coating-budget framework."], "judgeTip": "Abdeen et al. is your closest/newest 2026 benchmark — be ready to compare their two-layer UV-laser FTO IGU (f1 ≈ 0.62, f2 ≈ 0.32) against your single-layer mechanically cut PET film (η = 4.00%).", "answer": 3, "num": 6}, {"level": "Intermediate", "topic": "Convoluted Slots Limitation", "q": "Why is the multi-band convoluted slot geometry studied by Khan et al. (2021) incompatible with SlimWave's proposed fabrication?", "options": ["It cannot be modeled using Maxwell's equations.", "Its tight meander gaps and high removed fraction (~12–20%) preclude low-cost mechanical drag-knife cutting.", "It increases the thermal insulation far beyond EN 673 limits.", "It only works at millimeter-wave frequencies above 28 GHz."], "judgeTip": "Khan et al. hit 2.4/3.5/5.2 GHz nicely in HFSS, but complex convoluted meanders tear/fail under mechanical blade cutting and remove 3–5× more coating than η = 4%.", "answer": 1, "num": 7}, {"level": "Intermediate", "topic": "Yunos et al. (2022) Band Gap", "q": "Which key NTRA 5G frequency band is missing from Yunos et al. (2022)'s dual-band loop-slot FSS?", "options": ["5.0 GHz WLAN.", "28 GHz mmWave.", "3.5 GHz 5G NR (Band n78) — they targeted 2.4/5.0 GHz Wi-Fi instead.", "2.4 GHz Wi-Fi ISM."], "judgeTip": "In addition to lacking 3.5 GHz, Yunos et al. etched a rigid substrate with ~9–14% coating budget.", "answer": 2, "num": 8}, {"level": "Intermediate", "topic": "Bouvard vs. Burnier (2017)", "q": "What thermal standard did Burnier et al. (2017) use alongside periodic MoM to characterize double-glazed Low-E IGUs?", "options": ["ITU-R P.2040-4.", "ISO 10292 thermal modeling.", "ASTM C1371 portable emissometer.", "Egyptian Code ECP 305."], "judgeTip": "Nice detail for a literature-review question: Burnier et al. [7] used periodic MoM + ISO 10292 on factory IGUs, while Bouvard et al. [6] used FEM & a thermal chamber.", "answer": 1, "num": 9}, {"level": "Intermediate", "topic": "Chueca et al. (2023) Focus", "q": "What practical facade-level phenomenon was analyzed by Chueca et al. (2023) on laser-scribed Low-E panes?", "options": ["Angular stability and polarization sensitivity (oblique incidence characterization) for 4G/5G coverage.", "Drag-knife blade wear over 1,000 plots.", "Wet-lamination surfactant chemistry.", "Monte Carlo sheet-resistance scatter."], "judgeTip": "Their capital-heavy galvo-laser ablation on rigid glass highlights the fabrication gap that SlimWave targets, while inspiring our Stage 4 oblique TE/TM tests.", "answer": 0, "num": 10}, {"level": "Intermediate", "topic": "Fleury et al. (2020)", "q": "Why are the ultra-wideband multi-slot topologies of Fleury et al. (2020) difficult to scale affordably?", "options": ["They rely solely on toxic wet-chemical etching of PET.", "They use ~8–15% coating budget with complex fine features requiring high industrial laser write time.", "They ignore the 2.4 GHz band completely.", "They cannot pass any RF signal below 5 GHz."], "judgeTip": "Laser write time scales directly with slot complexity — a core reason simpler cross-slots are favored for scalable manufacturing.", "answer": 1, "num": 11}, {"level": "Intermediate", "topic": "Four Key Contributions", "q": "Which of the following is NOT one of the four key contributions claimed in Section 3.4?", "options": ["Statistical manufacturing tolerance & yield quantification via 1,000-sample Monte Carlo.", "Coating-budget-constrained dual-band retrofit design (η = 4.00%, ws ≥ 0.50 mm).", "Self-contained ABCD-Floquet MoM solver requiring no commercial full-wave software.", "Experimental free-space VNA verification of a fabricated 1 m × 1 m window prototype."], "judgeTip": "Always know what the paper *did* claim vs. *did not* claim! Contribution #3 is the 5-stage EM-thermal study; experimental VNA measurement is Future Work.", "answer": 3, "num": 12}, {"level": "Hard", "topic": "Abdeen Local Removal Fractions", "q": "In Abdeen et al. (Oct. 2026), what were the approximate local coating removal fractions (f1, f2) on the two cavity-facing FTO layers?", "options": ["f1 ≈ 0.15 and f2 ≈ 0.10.", "f1 ≈ 0.62 and f2 ≈ 0.32.", "f1 ≈ 0.84 and f2 ≈ 0.08.", "f1 ≈ 0.04 and f2 ≈ 0.05."], "judgeTip": "That's a killer judge-level citation detail: their two-scale FTO design uses much larger *local* removal fractions than SlimWave's uniform single-layer η = 4.00%.", "answer": 1, "num": 13}, {"level": "Hard", "topic": "Wei et al. Journal & Scope", "q": "Which journal published Y. Wei et al. (2026) and why does it NOT close the retrofit Low-E gap?", "options": ["Electronics; it ignores optical transparency completely.", "IET Microwaves; it uses a 10% drag-knife coating budget.", "Micromachines (vol. 17, no. 6, Art. 656); it uses costly ITO, covers only a narrow 5.35–5.40 GHz band, and omits U-value checks.", "IEEE Transactions on Antennas and Propagation; it only evaluates 2.4 GHz."], "judgeTip": "Watch for the mix-up between Ref #12 (Wei et al. in *Micromachines*) and Ref #13 (Abdeen et al. in *Electronics*).", "answer": 2, "num": 14}, {"level": "Hard", "topic": "Lowest Prior Coating Budget", "q": "Across the 2006–2023 rigid-glass studies in Table 1, which study achieved a lower-bound coating budget range closest to SlimWave's 4.00%?", "options": ["Yunos et al. (2022) (~9–14%).", "Khan et al. (2021) (~12–20%).", "Kiani et al. (2006–2011) (~10–18%).", "Burnier et al. (2017) (~4–10%) and Chueca et al. (2023) (~3–8%), both still requiring factory/laser ablation."], "judgeTip": "Great nuance for tough judges: SlimWave isn't the first to explore ~4% removal, it's the first to couple η ≤ 5% with ws ≥ 0.50 mm mechanical cutting on retrofit PET using a self-contained solver.", "answer": 3, "num": 15}, {"level": "Hard", "topic": "What Defines the 4-Part Gap", "q": "According to Section 3.3, which exact combination of four features defines SlimWave's niche relative to Table 1?", "options": ["(1) Two-layer UV laser, (2) ITO deposition, (3) HFSS optimization, and (4) hot-box testing.", "(1) Narrowband 5.4 GHz tuning, (2) nano-ceramic film, (3) ray tracing, and (4) active repeaters.", "(1) Strict η ≤ 5% + ws ≥ 0.50 mm, (2) compact self-contained solver, (3) dispersive lossy glass + finite Rs + oblique + Floquet harmonics, and (4) non-laser retrofit route.", "(1) Unconstrained η, (2) lossless glass, (3) equivalent-circuit formulas, and (4) factory IGU assembly."], "judgeTip": "Memorize those 4 pillars — they are your elevator pitch when a judge asks 'What is actually new here compared to published papers?'", "answer": 2, "num": 16}, {"level": "Hard", "topic": "Why Comparing S21 Directly Can Mislead", "q": "If a judge asks why Abdeen et al. (2026) achieved broader/lower-loss transmission than Design C's ~ -10 dB, what is the fair engineering comparison?", "options": ["Because Abdeen et al. ignored Maxwell's equations in their FTO model.", "Because Design C was only tested at 2.4 GHz and failed at 3.5 GHz.", "Because silver Low-E films cannot physically transmit above -15 dB at any η.", "Abdeen et al. patterned two FTO layers with a UV laser and much higher local removal fractions, whereas Design C uses a single mechanically cut PET film capped at η = 4.00%."], "judgeTip": "Never bash prior papers — explain the apples-to-oranges constraints cleanly: two-layer UV-laser IGU vs. single-layer low-cost retrofit film.", "answer": 3, "num": 17}, {"level": "Cross-Section", "topic": "Classical Theory Link", "q": "Which classic textbook/reference underpins the Floquet MoM complementary aperture concept used in Section 4.4?", "options": ["ASTM E903-20 [Ref 20].", "B. A. Munk, Frequency Selective Surfaces: Theory and Design (2000) [Ref 15].", "EN 673 (2011) [Ref 18].", "GSA Green Proving Ground Report (2017) [Ref 21]."], "judgeTip": "Munk [15] establishes periodic apertures as the complement of periodic patches; Costa [16] and Marcuvitz [17] provide lumped equivalent circuits that SlimWave chose NOT to rely on.", "answer": 1, "num": 18}, {"level": "Cross-Section", "topic": "Solver Verification Link", "q": "How does SlimWave compensate for not running CST Studio or HFSS like most papers in Table 1?", "options": ["By checking harmonic/basis convergence (<0.03 dB and <0.15 dB) and cross-checking against an independent iterative FFT solution.", "By copying S21 curves directly from Kiani et al. (2011).", "By replacing Floquet MoM with a hand calculation from Woltersdorff's formula.", "By assuming the glass is lossless and ignoring oblique angles."], "judgeTip": "Connects Lit Review directly to Section 7: iterative FFT differed by 0.35 dB (2.4 GHz) and 0.65 dB (3.5 GHz) before reaching full convergence.", "answer": 0, "num": 19}, {"level": "Cross-Section", "topic": "Roadmap Link", "q": "Which prior-art limitation motivates Future Work Step 1 (alternative topologies like loaded crosses or square loops)?", "options": ["Design C uses expensive ITO deposition that must be replaced by silver.", "Design C causes strong grating lobes in air at 2.4 GHz.", "Design C fails to meet the 5% coating budget in 90% of samples.", "Design C's single cross-slot still leaves an ~8 dB gap vs. bare glass under the 5% budget and sits at the Ls/Dcell = 0.96 search boundary."], "judgeTip": "This links Literature Review → Results → Future Work seamlessly in front of judges.", "answer": 3, "num": 20}]}, "math_methodology": {"title": "Mathematical Modeling & Methodology (Sections 4 & 5)", "members": ["Kareem Yasser", "Kerolous Samir"], "questions": [{"level": "Basics", "topic": "Layer Stack Order", "q": "What is the exact exterior-to-interior order of the four layers modeled in the ABCD cascade?", "options": ["PET carrier → Slotted Low-E coating → Float glass → Acrylic PSA adhesive.", "Float glass → PET carrier → Acrylic PSA adhesive → Slotted Low-E coating.", "Float glass → Acrylic PSA adhesive → PET carrier → Slotted Low-E coating (room-facing).", "Slotted Low-E coating → PET carrier → Acrylic PSA adhesive → Float glass."], "judgeTip": "Because it's an interior retrofit film with the Low-E coating facing the room, the wave hits glass first (6 mm), then PSA (25 µm), PET (50 µm), and finally the Low-E sheet (~15 nm).", "answer": 2, "num": 1}, {"level": "Basics", "topic": "ITU-R P.2040-4 Glass Permittivity", "q": "According to Equation (1) (ITU-R P.2040-4), what is the real relative permittivity (εr') and conductivity formula for float glass?", "options": ["εr' = 3.10, and σg(f) = 0.015 · f_GHz [S/m].", "εr' = 6.31, and σg(f) = 0 (lossless approximation).", "εr' = 6.31, and σg(f) = 0.0036 · f_GHz^1.3394 [S/m].", "εr' = 2.70, and σg(f) = 0.005 · f_GHz^2 [S/m]."], "judgeTip": "Know Table 3 cold: Glass ε'=6.31, PSA ε'=2.70 (tanδ=0.015), PET ε'=3.10 (tanδ=0.005).", "answer": 2, "num": 2}, {"level": "Basics", "topic": "Coating Budget Equation", "q": "Which formula gives the exact coating budget (removed area fraction η) for a square cross-slot unit cell?", "options": ["η = (2·Ls·ws − ws²) / Dcell².", "η = (Ls² − ws²) / Dcell².", "η = (2·Ls·ws) / Dcell².", "η = (4·Ls·ws) / Dcell²."], "judgeTip": "Don't forget the minus ws² term! Subtracting ws² prevents double-counting the central square where the horizontal and vertical arms intersect.", "answer": 0, "num": 3}, {"level": "Basics", "topic": "Design C Dimensions", "q": "What are the exact geometric parameters (Dcell, Ls, ws) of the selected Design C?", "options": ["Dcell = 34.0 mm, Ls = 32.00 mm, ws = 0.500 mm.", "Dcell = 32.0 mm, Ls = 30.72 mm, ws = 0.674 mm.", "Dcell = 24.0 mm, Ls = 21.12 mm, ws = 0.553 mm.", "Dcell = 28.0 mm, Ls = 26.88 mm, ws = 0.590 mm."], "judgeTip": "B1 is 32.0 mm, B2 is 24.0 mm, and Design C is right in the middle at 28.0 mm! (Ligament Dcell − Ls = 1.12 mm.)", "answer": 3, "num": 4}, {"level": "Basics", "topic": "Proposed Fabrication Method", "q": "What low-cost fabrication method is proposed in Section 5 as an alternative to industrial laser ablation?", "options": ["3D printing conductive silver paste onto bare glass.", "Wet photolithographic acid etching inside a cleanroom.", "Femtosecond pulsed laser scribing directly on rigid glass panes.", "Computer-controlled (CNC) carbide drag-knife micro-cutting on a vinyl/film plotter while the film remains on its release liner."], "judgeTip": "Key cutting rule: cut through coating + PET + PSA, but DO NOT cut through the release liner so cross-shaped pieces can be cleanly weeded.", "answer": 3, "num": 5}, {"level": "Basics", "topic": "Basis Functions & Truncation", "q": "How many sinusoidal basis functions per arm (P) and what Floquet harmonic truncation limit (|m|, |n|) are used to generate the reported results?", "options": ["P = 3 basis functions per arm and |m|, |n| ≤ 50.", "P = 1 basis function per arm and |m|, |n| ≤ 10.", "P = 15 basis functions per arm and |m|, |n| ≤ 500.", "P = 5 basis functions per arm and |m|, |n| ≤ 100 Floquet harmonics."], "judgeTip": "Section 7 proves convergence: changing |m|, |n| from 70 to 300 shifts |S21| by <0.03 dB, and changing P from 3 to 9 shifts |S21| by <0.15 dB.", "answer": 3, "num": 6}, {"level": "Intermediate", "topic": "Lossy Glass Dispersion Values", "q": "From Equation (1), how do glass conductivity σg and imaginary permittivity εr'' change between 2.40 GHz and 3.50 GHz?", "options": ["Glass becomes completely lossless above 3.0 GHz.", "σg stays constant at 0.0116 S/m while εr'' drops to 0.04.", "σg rises from 0.0116 to 0.0193 S/m, and εr'' rises from 0.0870 to 0.0990 (tan δ from 0.0138 to 0.0157).", "Both drop by half because frequency appears in the denominator of σg."], "judgeTip": "Remember εr'' = σg / (2π f ε₀). Because σg scales as f^1.3394, εr'' still increases gently as f^0.3394 — preventing overestimation of transmission peaks.", "answer": 2, "num": 7}, {"level": "Intermediate", "topic": "Oblique Wave Impedances", "q": "How are the free-space wave impedances Z₀^TE and Z₀^TM defined at oblique incidence angle θ₀?", "options": ["Both remain constant at 376.73 Ω independent of angle.", "Both equal Z₀ · sin(θ₀).", "Z₀^TE = Z₀ / cos(θ₀) and Z₀^TM = Z₀ · cos(θ₀), where Z₀ = 376.73 Ω.", "Z₀^TE = Z₀ · cos(θ₀) and Z₀^TM = Z₀ / cos(θ₀)."], "judgeTip": "Classic EECE wave-propagation rule: as θ₀ increases, TE impedance grows (more mismatch/loss), while TM impedance drops (better matching — explaining Stage 4!).", "answer": 2, "num": 8}, {"level": "Intermediate", "topic": "Inverting the Slot Width Equation", "q": "Equation (10) computes the required slot width ws from fixed η, Dcell, and Ls. Which equation is it?", "options": ["ws = Ls − √(Ls² − η·Dcell²).", "ws = Ls + √(Ls² − η·Dcell²).", "ws = √(η·Dcell² / 2).", "ws = η·Dcell² / (2·Ls)."], "judgeTip": "It's the physically valid (smaller) root of the quadratic ws² − 2Ls·ws + ηDcell² = 0. Taking the '+' root would make ws > Ls!", "answer": 0, "num": 9}, {"level": "Intermediate", "topic": "EN 673 Effective Emissivity", "q": "For Design C (η = 4.00%), ε_film = 0.08, and ε_sub = 0.84, what is the area-weighted effective emissivity ε_eff used in Equation (8)?", "options": ["ε_eff = 0.460.", "ε_eff = 0.1104 (reported rounded as 0.110).", "ε_eff = 0.080.", "ε_eff = 0.810."], "judgeTip": "Check the math: (0.96)(0.08) + (0.04)(0.84) = 0.0768 + 0.0336 = 0.1104. Plugging into h_i = 3.6 + 4.4(ε_eff/0.837) gives U_FSS = 3.46 W/(m²·K).", "answer": 1, "num": 10}, {"level": "Intermediate", "topic": "Grid Search Space", "q": "What search ranges, constraints, and candidate count are used in the exhaustive optimization of Section 4.6?", "options": ["Dcell = 24–32 mm (step 4 mm), Ls/Dcell = 0.50–0.99 → 12 candidates.", "Dcell = 22–48 mm (step 2 mm), Ls/Dcell = 0.56–0.96 (step 0.04), ws ≥ 0.50 mm, ws ≤ Ls/4, ligament ≥ 1 mm → 151 valid candidates at η = 4%.", "Genetic algorithm over continuous dimensions with no ligament constraint.", "Dcell = 10–100 mm (step 10 mm), unconstrained ws → 1,000 candidates."], "judgeTip": "Notice: it's a deterministic exhaustive grid search (minimax objective over 2.40/2.44/2.48 GHz and 3.40/3.50/3.60 GHz), NOT a black-box AI optimizer.", "answer": 1, "num": 11}, {"level": "Intermediate", "topic": "Wet-Lamination Protocol", "q": "In Section 5.2, what liquid mist is used during slip-solution wet lamination before squeegee consolidation?", "options": ["Isopropyl alcohol mixed with 5% acetone.", "Distilled water with 0.2% neutral surfactant.", "Mineral oil to improve RF impedance matching.", "Undiluted sodium hydroxide cleaning solution."], "judgeTip": "A tiny amount of neutral surfactant lets the installer slide/align the film and squeegee out water bubbles cleanly before the acrylic PSA cures.", "answer": 1, "num": 12}, {"level": "Hard", "topic": "Boundary Optimality Caveat", "q": "Why does Section 4.6 explicitly warn that Design C is 'the best design within these limits, not a proven global optimum'?", "options": ["Because Monte Carlo was not run on Design C.", "Because Floquet MoM cannot evaluate cells larger than 28 mm.", "Because the linear system matrix in Equation (7) is singular.", "Because the selected ratio Ls/Dcell = 0.96 sits right at the upper boundary of the search range (leaving a 1.12 mm metal ligament)."], "judgeTip": "Judges love hearing you catch boundary-hitting optima! If you relax Ls/Dcell above 0.96 (while keeping safe ligaments), performance could improve further.", "answer": 3, "num": 13}, {"level": "Hard", "topic": "Galerkin Basis Field Direction", "q": "In the Floquet MoM formulation (Section 4.4), what is the electric-field direction of the sinusoidal basis functions on the horizontal arm of the cross-slot?", "options": ["Directed along z (normal to the film plane).", "Directed along x (parallel to the slot length).", "Directed along y (across the slot width) with profile sin[pπ(x/Ls + 1/2)] / ws.", "Circularly polarized with constant amplitude along the arm."], "judgeTip": "In an aperture/slot, tangential E-field vanishes at the metal side walls and peaks across the gap — so horizontal arm carries y-directed E-field, vertical arm carries x-directed E-field.", "answer": 2, "num": 14}, {"level": "Hard", "topic": "Reducing to Unslotted Film", "q": "What happens mathematically in Equation (7) when all basis coefficients c_q are set to zero?", "options": ["The admittance matrix becomes infinite and the solver diverges.", "All higher-order Floquet harmonics become propagating grating lobes.", "The solution collapses to Ẽ₀₀ = P₀₀ · I^sc, exactly recovering the unslotted film ABCD cascade of Equations (1)–(4).", "The transmitted field becomes 100% (0 dB), matching bare glass."], "judgeTip": "A clean sanity check for any judge asking how you validated your MoM algebra: zero slot field = continuous sheet = exact match to ABCD Equations (1)–(4).", "answer": 2, "num": 15}, {"level": "Hard", "topic": "Corner Fillet Impact", "q": "Optional inner-corner rounding (rf = 0.30 mm) is recommended for cutting ease. How much does it change the removed slot area, and is it in the EM model?", "options": ["Zero area change because fillets sit outside the unit cell.", "About −5.0% reduction in slot area, modeled as a lumped capacitor.", "About −0.25% change in slot area (of its value), and it is NOT included in the electromagnetic model.", "About +15% increase in slot area, fully modeled via FEM."], "judgeTip": "Good exact detail from Figure 2(b) and Section 4.4: −0.25% is negligible geometrically, though modeling fillets is listed in Future Work Step 5.", "answer": 2, "num": 16}, {"level": "Hard", "topic": "Neglected Physical Effects", "q": "Which combination of physical effects is explicitly neglected inside the ABCD-Floquet MoM model?", "options": ["Glass dielectric loss, oblique incidence, and finite coating sheet resistance.", "PET carrier thickness and room-side air impedance.", "The thin protective hard coat, missing PET/PSA inside the cut slots, inner-corner fillets, and finite-sample edge effects.", "Higher-order Floquet harmonics and acrylic PSA permittivity."], "judgeTip": "Know clearly what *is* included (lossy dispersive glass, finite Rs, oblique TE/TM, |m|,|n|≤100 harmonics) vs. what *is* neglected!", "answer": 2, "num": 17}, {"level": "Cross-Section", "topic": "Diffraction Threshold Link", "q": "Using Section 7.1's diffraction formula D_crit = c₀ / [f(n + sin θ₀)] at 3.5 GHz, what happens inside the glass (ng = 2.512) vs. air (n = 1.0) for Dcell = 28.0 mm?", "options": ["No higher-order harmonics exist in either medium up to 60°.", "No grating lobes propagate in air (D_crit = 50.18 mm at 45°), but inside glass a higher-order harmonic propagates above ~33° (D_crit = 26.61 mm at 45°).", "Grating lobes propagate in air at 0°, while glass suppresses all higher harmonics.", "Grating lobes appear in air above 15°, destroying 2.4 GHz performance."], "judgeTip": "Crucial distinction for judges! Because √6.31 = 2.512 shortens the wavelength inside glass, internal Floquet modes turn on above ~33° (3.5 GHz) / ~27° (3.6 GHz) — and our solver includes them!", "answer": 1, "num": 18}, {"level": "Cross-Section", "topic": "Scenarios Link: TE vs TM", "q": "Which equation from your Math section directly explains why Stage 4 shows TM loss *improving* while TE loss *worsens* at 45°?", "options": ["Equation (5): coating budget η increases at oblique TM angles.", "Equation (1): glass conductivity σg drops at 45° for TM waves.", "Equation (8): thermal emissivity ε_eff depends on polarization.", "Equation (2)/(4): Z₀^TM = Z₀·cos(θ₀) drops toward the slot/glass impedance, whereas Z₀^TE = Z₀/cos(θ₀) rises."], "judgeTip": "Always connect Stage 4's physics straight back to your oblique wave-impedance formulas!", "answer": 3, "num": 19}, {"level": "Cross-Section", "topic": "Test Plan Link: Future Validation", "q": "Which three laboratory standards/methods in Section 5.3 correspond to RF transmission, LWIR emissivity, and solar-optical testing?", "options": ["Two-port VNA free-space S21 with time-domain gating (1–5 GHz), ASTM C1371 (emissivity), and ASTM E903 (UV-Vis-NIR solar reflectance).", "ASTM E903 (RF), VNA (emissivity), and hot-box calorimetry (solar).", "Only a smartphone Wi-Fi speed test.", "EN 673 (RF), ITU-R P.2040-4 (emissivity), and ECP 305 (solar)."], "judgeTip": "Linking Methodology (5.3) to Future Work (9.3–9.4) keeps the entire team's story airtight.", "answer": 0, "num": 20}]}, "scenarios": {"title": "Numerical Scenarios & Progressive Analysis (Section 6: Stages 1–5)", "members": ["Mohamed Moamer", "Walid Anwar"], "questions": [{"level": "Basics", "topic": "Five-Stage Pipeline", "q": "What are the five sequential stages of the numerical study in Section 6?", "options": ["1: Bare Glass, 2: ITO Film, 3: Active DAS, 4: 28 GHz mmWave, 5: Thermal Chamber.", "1: Literature, 2: Fabrication, 3: Costing, 4: Field Trials, 5: Marketing.", "1: Mesh Convergence, 2: Time-Domain Gating, 3: VNA Test, 4: Emissometry, 5: UV Aging.", "1: Baselines vs. Design C, 2: Single vs. Dual-Band (B1/B2/C), 3: Budget (η) & Rs Sensitivity, 4: Oblique Angle & Glass Thickness, 5: Monte Carlo Tolerance."], "judgeTip": "Think of the 5 stages as answering 5 judge questions in order: Does it work? Why dual-band? Why 4% & Rs=2.5? What about real angles/glass? Can you manufacture it reliably?", "answer": 3, "num": 1}, {"level": "Basics", "topic": "Stage 1 Baselines", "q": "In Stage 1 (Table 4, 6 mm glass, θ₀ = 0°), what is the |S21| of the solid unslotted Low-E film (S1) at 2.4 GHz and 3.5 GHz?", "options": ["-9.95 dB at 2.4 GHz and -10.74 dB at 3.5 GHz.", "-1.92 dB at 2.4 GHz and -2.85 dB at 3.5 GHz.", "-15.53 dB at 2.4 GHz and -7.99 dB at 3.5 GHz.", "-35.45 dB at 2.4 GHz and -32.88 dB at 3.5 GHz."], "judgeTip": "Subtract Design C from S1 to get the exact recoveries: +25.50 dB at 2.4 GHz and +22.14 dB at 3.5 GHz.", "answer": 3, "num": 2}, {"level": "Basics", "topic": "Stage 2 Single-Band Candidates", "q": "In Stage 2 (Table 5), which band is Design B1 (Dcell = 32.0 mm) tuned for, and which band is Design B2 (Dcell = 24.0 mm) tuned for?", "options": ["B1 is for bare glass and B2 is for solid Low-E.", "B1 is tuned for 3.5 GHz and B2 is tuned for 2.4 GHz.", "B1 is tuned for 2.4 GHz (-8.70 dB) and B2 is tuned for 3.5 GHz (-7.99 dB).", "Both are tuned for 2.78 GHz."], "judgeTip": "Easy memory trick: LOWER frequency (2.4 GHz) = LONGER wavelength = LARGER cell (B1 = 32 mm). HIGHER frequency (3.5 GHz) = SMALLER cell (B2 = 24 mm). Design C sits right between them at 28 mm!", "answer": 2, "num": 3}, {"level": "Basics", "topic": "Stage 3 Failing Budgets", "q": "In Stage 3 (Table 6), why do coating budgets of η = 2.00% and η = 3.00% fail the manufacturing screen?", "options": ["Their signal transmission drops below the unslotted solid Low-E film.", "Their required slot widths (0.293 mm and 0.441 mm) fall below the ws ≥ 0.50 mm drag-knife cutting floor.", "Their metal ligaments exceed 5 mm.", "Their U-values exceed bare glass (5.74 W/m²·K)."], "judgeTip": "At η = 4.00%, ws reaches 0.590 mm (Pass!); at η = 5.00%, ws reaches 0.739 mm (Pass!).", "answer": 1, "num": 4}, {"level": "Basics", "topic": "Stage 4 Thickness Trend", "q": "At normal incidence (0°) in Stage 4 (Table 7), which float-glass thickness (4, 6, or 8 mm) yields the best |S21| transmission for Design C?", "options": ["6 mm glass (-9.95 dB at 2.4 GHz and -10.74 dB at 3.5 GHz).", "8 mm glass (-8.87 dB at 2.4 GHz and -9.02 dB at 3.5 GHz).", "All three thicknesses produce identical transmission to 0.01 dB.", "4 mm glass (-11.18 dB at 2.4 GHz and -11.38 dB at 3.5 GHz)."], "judgeTip": "Counter-intuitive judge favorite! Thicker glass (8 mm) gives better matching/transmission here than 4 mm or 6 mm at both bands.", "answer": 1, "num": 5}, {"level": "Basics", "topic": "Stage 5 Sample Size & Seed", "q": "How many samples and what random seed were used in the Stage 5 Monte Carlo tolerance analysis?", "options": ["N = 1,000 samples with seed = 42.", "N = 500 samples with no fixed seed.", "N = 100 samples with seed = 0.", "N = 10,000 samples with seed = 2026."], "judgeTip": "Fixing seed = 42 makes the entire tolerance dataset 100% reproducible from the Drive/GitHub Python verification package.", "answer": 0, "num": 6}, {"level": "Intermediate", "topic": "Stage 2 Compromise Cost", "q": "How much transmission does dual-band Design C give up compared to each single-band optimum (B1 at 2.4 GHz, B2 at 3.5 GHz)?", "options": ["About 8.0 dB at both bands.", "It beats both B1 and B2 in every single band.", "About 0.1 dB at 2.4 GHz and 10.0 dB at 3.5 GHz.", "About 1.3 dB at 2.4 GHz (vs. B1's −8.70 dB) and about 2.8 dB at 3.5 GHz (vs. B2's −7.99 dB)."], "judgeTip": "On the flip side, B1 loses badly at 3.5 GHz (−13.15 dB) and B2 loses badly at 2.4 GHz (−15.53 dB). Design C keeps both bands within 3 dB of its −8.40 dB peak at ~2.78 GHz!", "answer": 3, "num": 7}, {"level": "Intermediate", "topic": "Stage 3 Diminishing Returns", "q": "What happens when you push the coating budget from η = 4.00% up to η = 5.00% with Dcell and Ls fixed?", "options": ["U-value drops from 3.46 down to 3.35 W/(m²·K).", "Transmission improves by only +0.57 dB (2.4 GHz) and +0.40 dB (3.5 GHz), while U rises from 3.46 to 3.49 W/(m²·K).", "Transmission degrades by 3 dB due to over-slotting.", "Transmission jumps by +8.0 dB across both bands."], "judgeTip": "Diminishing returns! That tiny ~0.5 dB gain isn't worth sacrificing the 1% tolerance margin below the 5.0% budget cap.", "answer": 1, "num": 8}, {"level": "Intermediate", "topic": "Stage 3 Sheet Resistance Sensitivity", "q": "At η = 4.00%, how does changing Rs from 2.5 Ω/sq to 1.5 Ω/sq and to 5.0 Ω/sq affect |S21|?", "options": ["Higher Rs improves transmission by letting microwaves pass through easily.", "Lower Rs (1.5 Ω/sq) *improves* transmission to −9.38 / −9.99 dB; higher Rs (5.0 Ω/sq) *degrades* it to −10.79 / −11.88 dB.", "Sheet resistance has zero effect once slots are cut.", "Lower Rs degrades transmission by 10 dB in both bands."], "judgeTip": "Tricky counter-intuitive point! Inside a *resonant slot* FSS, lower Rs means lower ohmic loss in the surrounding metal sheet → sharper/stronger resonance and better transmission!", "answer": 1, "num": 9}, {"level": "Intermediate", "topic": "Stage 4 Polarization Split", "q": "On 6 mm glass at 45° oblique incidence, what are Design C's |S21| values for TE vs. TM polarization?", "options": ["TE stays fixed at −9.95 / −10.74 dB while TM drops to −20 dB.", "Both TE and TM drop to −18.0 dB at 45°.", "TE 45°: −12.42 dB (2.4 GHz) / −13.21 dB (3.5 GHz); TM 45°: −8.42 dB (2.4 GHz) / −9.29 dB (3.5 GHz).", "TE 45°: −8.42 / −9.29 dB; TM 45°: −12.42 / −13.21 dB."], "judgeTip": "Peak frequency stays remarkably stable near 2.78–2.80 GHz all the way to 45°. TM actually improves over normal incidence!", "answer": 2, "num": 10}, {"level": "Intermediate", "topic": "Stage 5 Tolerance Inputs", "q": "What 1σ Gaussian fabrication tolerances were applied around Design C in the Monte Carlo analysis?", "options": ["ws = 0.590 ± 0.005 mm, Ls = 26.88 ± 2.00 mm, Rs = 2.50 ± 1.50 Ω/sq.", "Only slot width was varied; Ls and Rs were held fixed.", "ws = 0.590 ± 0.050 mm, Ls = 26.88 ± 0.200 mm, Rs = 2.50 ± 0.15 Ω/sq.", "ws = 0.590 ± 0.200 mm, Ls = 26.88 ± 0.050 mm, Rs = 2.50 ± 0.01 Ω/sq."], "judgeTip": "Each represents a real physical error source: blade kerf wear (ws), plotter backlash (Ls), and roll-to-roll sputtered coating scatter (Rs).", "answer": 2, "num": 11}, {"level": "Intermediate", "topic": "Stage 5 Combined Yield Thresholds", "q": "What is the combined dual-band Monte Carlo yield at the strict (−11.0 dB) vs. practical (−11.5 dB) thresholds?", "options": ["99.9% at −11.0 dB and 100.0% at −11.5 dB.", "75.0% at −11.0 dB and 89.0% at −11.5 dB.", "91.0% (910/1,000) at −11.0 dB, and 99.8% (998/1,000) at −11.5 dB.", "100.0% at 3.5 GHz and 91.0% at 2.4 GHz."], "judgeTip": "Always state which band limits the strict yield: 3.5 GHz (89 fails out of 1,000), while 2.4 GHz passes −11.0 dB in 100.0% (1,000/1,000) of samples!", "answer": 2, "num": 12}, {"level": "Hard", "topic": "Pearson Trade-Off on Ls", "q": "According to Figure 9's Pearson sensitivity correlations, what unique dual-band trade-off does arm-length drift (Ls) create?", "options": ["Longer arms degrade both bands equally (r = −0.80).", "Longer arms improve 3.5 GHz (r = +0.734) and degrade 2.4 GHz (r = −0.500).", "Longer arms *improve* 2.4 GHz (r = +0.734) but *degrade* 3.5 GHz (r = −0.500) by shifting the primary aperture resonance downward.", "Longer arms boost coating budget with r = +0.996 while having zero RF effect."], "judgeTip": "That's a classic physics question: longer slot → lower resonant frequency → shifts closer to 2.4 GHz (helps Wi-Fi) and farther from 3.5 GHz (hurts 5G NR)!", "answer": 2, "num": 13}, {"level": "Hard", "topic": "Pearson Control of U-Value", "q": "Which manufacturing parameter overwhelmingly dominates the coating budget (η) and thermal U-value variance in Monte Carlo?", "options": ["Slot width / kerf width ws (r = +0.996).", "Arm length Ls (r = +0.950).", "Sheet resistance Rs (r = +0.996).", "Glass thickness (r = +0.880)."], "judgeTip": "Meanwhile, ws helps *both* RF bands (r = +0.630 at 2.4 GHz, r = +0.715 at 3.5 GHz). That's why blade-kerf control locks down the thermal budget!", "answer": 0, "num": 14}, {"level": "Hard", "topic": "Sheet Resistance Band Asymmetry", "q": "How does roll-to-roll Rs variation affect 2.4 GHz vs. 3.5 GHz in the Pearson sensitivity analysis?", "options": ["It only impacts 2.4 GHz (r = −0.734).", "It has identical correlation (r = −0.50) in both bands.", "It causes ohmic degradation in both bands, with roughly twice the correlation penalty at 3.5 GHz (r = −0.456) as at 2.4 GHz (r = −0.231).", "It boosts 3.5 GHz while degrading 2.4 GHz."], "judgeTip": "Takeaway for manufacturing: tighten plotter arm-length drift (Ls) and roll-to-roll Rs consistency to protect 5G NR yield!", "answer": 2, "num": 15}, {"level": "Hard", "topic": "Ligament & Cut-Width Compliance", "q": "In Stage 5's 1,000 realizations, what were the minimum inter-cell metal ligament (D − Ls) and the percentage of samples keeping ws ≥ 0.50 mm?", "options": ["Minimum ligament = 0.54 mm (100.0% above 0.50 mm); ws ≥ 0.50 mm held in 96.4% of samples.", "Minimum ligament = 0.54 mm (91.0% passed); ws ≥ 0.50 mm held in 80.0% of samples.", "Minimum ligament = 1.12 mm (100% passed); ws ≥ 0.50 mm held in 100.0% of samples.", "Minimum ligament = 0.12 mm (50% passed); ws ≥ 0.50 mm held in 99.9% of samples."], "judgeTip": "Mean ligament is 1.14 ± 0.20 mm (nominal 1.12 mm). Even the worst sample out of 1,000 stayed above 0.50 mm (0.54 mm).", "answer": 0, "num": 16}, {"level": "Hard", "topic": "Peak Frequency & Stability", "q": "What is Design C's computed transmission peak value on 6 mm glass, and where does it sit across 0°–45°?", "options": ["−8.40 dB near 2.78 GHz at normal incidence, staying within 2.78–2.80 GHz up to 45°.", "−5.00 dB at 3.50 GHz, shifting up to 4.20 GHz at 45°.", "−10.74 dB at 3.00 GHz, splitting into two peaks at 15°.", "−1.92 dB at 2.40 GHz, shifting down to 1.80 GHz at 45°."], "judgeTip": "The geometric-mean positioning near 2.78 GHz keeps both 2.4 GHz and 3.5 GHz within 3 dB of the peak.", "answer": 0, "num": 17}, {"level": "Cross-Section", "topic": "Thermal Model Caveat in Stage 3", "q": "In Table 6, when Rs changes from 2.5 to 1.5 or 5.0 Ω/sq at η = 4%, U-value stays listed as 3.46 W/(m²·K). Why?", "options": ["Because the drag-knife compensates automatically for Rs changes.", "Because Equation (8) ignores η when Rs changes.", "Because emissivity is physically independent of metallic sheet resistance.", "Because the simplified EN 673 model holds ε_film = 0.08 constant; the effect of changing Rs on emissivity is not modeled here."], "judgeTip": "Super honest detail straight from Section 6.4! Catching this shows deep mastery of the whole paper rather than just reading table cells.", "answer": 3, "num": 18}, {"level": "Cross-Section", "topic": "Diffraction Link in Stage 4", "q": "At 45° incidence on 6 mm glass (3.5 GHz), does a higher-order Floquet harmonic propagate inside the float glass?", "options": ["No — no harmonics propagate inside glass at any angle below 80°.", "Yes — D_crit inside glass drops to 26.61 mm at 45° (3.5 GHz), below Dcell = 28.0 mm, and our Floquet MoM solver accounts for it.", "No — ITU-R P.2040-4 glass blocks all higher-order harmonics.", "Yes — and it also propagates in air, creating large grating lobes outside the window."], "judgeTip": "Air threshold at 45° (3.5 GHz) is 50.18 mm (safe), whereas glass threshold turns on around ~33° (3.5 GHz).", "answer": 1, "num": 19}, {"level": "Cross-Section", "topic": "Problem Link: Nano-Ceramic Comparison", "q": "Comparing Stage 1's Commercial-A nano-ceramic film to Design C, what is the exact U-value advantage of Design C?", "options": ["Commercial-A actually has a lower U-value than solid Low-E.", "Design C increases U by 2.12 W/(m²·K) compared to Commercial-A.", "Design C lowers U from 5.58 W/(m²·K) (6.9% retention) down to 3.46 W/(m²·K) (95.4% retention) — a 2.12 W/(m²·K) improvement.", "Design C only matches Commercial-A's U-value."], "judgeTip": "Quantifying 3.46 vs. 5.58 W/(m²·K) immediately wins over thermal-focused judges.", "answer": 2, "num": 20}]}, "conclusion": {"title": "Conclusion (Section 8)", "members": ["Hager Ismail"], "questions": [{"level": "Basics", "topic": "Core Numerical Result", "q": "What headline dual-band transmission does Design C achieve on 6 mm clear float glass at normal incidence?", "options": ["−8.70 dB at 2.4 GHz and −13.15 dB at 3.5 GHz.", "−9.95 dB at 2.4 GHz and −10.74 dB at 3.5 GHz.", "−35.45 dB at 2.4 GHz and −32.88 dB at 3.5 GHz.", "−1.92 dB at 2.4 GHz and −2.85 dB at 3.5 GHz."], "judgeTip": "Anchor your closing statement with these exact numbers plus the recoveries (+25.50 dB / +22.14 dB vs. solid Low-E).", "answer": 1, "num": 1}, {"level": "Basics", "topic": "Thermal Retention Summary", "q": "What are the three U-values summarized in the Conclusion for bare glass, solid Low-E, and Design C?", "options": ["6.31, 3.10, and 2.70 W/(m²·K) respectively (95.4% retention).", "5.74, 3.35, and 3.46 W/(m²·K) respectively (95.4% thermal retention).", "4.00, 3.50, and 2.40 W/(m²·K) respectively (91.0% retention).", "5.58, 3.46, and 3.35 W/(m²·K) respectively (99.9% retention)."], "judgeTip": "95.4% is the nominal Design C retention; 95.38% (±0.38%) is the Monte Carlo mean.", "answer": 1, "num": 2}, {"level": "Basics", "topic": "Design C Geometry Summary", "q": "Which unit-cell geometry is reported in the Conclusion as the selected dual-band compromise?", "options": ["Dcell = 28.0 mm, Ls = 26.88 mm, ws = 0.590 mm (η = 4.00%).", "Dcell = 24.0 mm, Ls = 21.12 mm, ws = 0.553 mm (η = 4.00%).", "Dcell = 28.0 mm, Ls = 26.88 mm, ws = 0.739 mm (η = 5.00%).", "Dcell = 32.0 mm, Ls = 30.72 mm, ws = 0.674 mm (η = 4.00%)."], "judgeTip": "Double-check you always say ws = 0.590 mm (η = 4.00%), not 0.739 mm (which is η = 5.00%).", "answer": 0, "num": 3}, {"level": "Basics", "topic": "Residual Loss Caveat", "q": "Approximately how much residual insertion loss remains for Design C relative to uncoated bare glass?", "options": ["Roughly 25 dB.", "Roughly 8 dB.", "Zero dB.", "Roughly 0.5 dB."], "judgeTip": "Specifically 8.03 dB at 2.4 GHz and 7.89 dB at 3.5 GHz — framing this honestly keeps the conclusion scientifically rigorous.", "answer": 1, "num": 4}, {"level": "Basics", "topic": "Monte Carlo Summary Yield", "q": "What combined dual-band yield does the Conclusion cite at −11.0 dB (strict) and −11.5 dB (practical)?", "options": ["91.0% at −11.0 dB and 99.8% at −11.5 dB.", "99.9% at −11.0 dB and 99.9% at −11.5 dB.", "85.0% at −11.0 dB and 95.0% at −11.5 dB.", "96.4% at −11.0 dB and 100.0% at −11.5 dB."], "judgeTip": "Match each percentage to the exact metric: 99.9% = budget cap, 100% = ligament >0.5 mm, 96.4% = ws ≥ 0.5 mm, 91.0% = strict −11 dB yield, 99.8% = −11.5 dB yield.", "answer": 0, "num": 5}, {"level": "Basics", "topic": "Essential Final Caveat", "q": "What essential requirement closes the final sentence of the Conclusion before any field deployment claims?", "options": ["Removing all ITU-R loss terms from future simulations.", "Replacing the 6 mm glass with 2 mm plastic panes.", "Applying for commercial mass-production patents immediately.", "Physical cutting trials and laboratory measurements, because this work is strictly numerical."], "judgeTip": "Ending on scientific honesty ('strictly numerical — physical trials essential') is exactly what academic judges respect most.", "answer": 3, "num": 6}, {"level": "Intermediate", "topic": "Modeling Stack Summary", "q": "Which three coupled analytical/numerical pieces are named in the Conclusion's opening paragraph?", "options": ["VNA measurements, FTIR emissometry, and UV-Vis spectrophotometry.", "HFSS full-wave solver, ray-tracing acoustics, and CFD cooling analysis.", "Lossy 2×2 ABCD cascade (ITU-R P.2040-4 glass), Floquet MoM solver, and EN 673-form thermal transmittance estimation.", "Equivalent-circuit formulas, Woltersdorff approximation, and neural networks."], "judgeTip": "Those three pieces form the complete computational backbone of the paper.", "answer": 2, "num": 7}, {"level": "Intermediate", "topic": "Oblique Incidence Summary", "q": "How does the Conclusion summarize Design C's behavior across oblique incidence angles up to 45°?", "options": ["Both TE and TM losses decrease steadily to −5 dB at 45°.", "The transmission peak stays stable near 2.78–2.80 GHz; TE loss rises while TM loss decreases.", "Oblique incidence causes complete signal blackout above 30°.", "The peak shifts sharply from 2.78 GHz down to 1.50 GHz at 45°."], "judgeTip": "Simple, punchy takeaway for judges walking past the poster!", "answer": 1, "num": 8}, {"level": "Intermediate", "topic": "Thicker Glass Finding", "q": "What does the Conclusion state about thicker architectural glass panes (8 mm vs. 4 and 6 mm) at normal incidence?", "options": ["Thicker glass panes (8 mm) provide slightly higher transmission at normal incidence.", "Thicker glass panes degrade transmission by more than 6 dB.", "Glass thickness has zero impact on |S21|.", "Only 4 mm glass transmits 3.5 GHz signals."], "judgeTip": "Exact range at 0°: 4 mm (−11.18/−11.38 dB) → 6 mm (−9.95/−10.74 dB) → 8 mm (−8.87/−9.02 dB).", "answer": 0, "num": 9}, {"level": "Intermediate", "topic": "Limiting Band for Yield", "q": "Which wireless band exclusively constrains the strict 91.0% dual-band yield at −11.0 dB?", "options": ["The 2.4 GHz (Wi-Fi) band.", "The 3.5 GHz (5G NR) band.", "Neither band — yield is limited only by the thermal U-value.", "Both bands contribute equally (45 failures each)."], "judgeTip": "Out of 1,000 samples: 89 fell below −11.0 dB at 3.5 GHz, versus 0 at 2.4 GHz!", "answer": 1, "num": 10}, {"level": "Intermediate", "topic": "Mean Statistical U-Value", "q": "What mean U-value and mean thermal retention are reported from the 1,000-sample Monte Carlo run in the Conclusion?", "options": ["Mean U = 3.580 W/(m²·K) and 90.0% retention.", "Mean U = 5.740 W/(m²·K) and 0.0% retention.", "Mean U = 3.350 W/(m²·K) and 100.0% retention.", "Mean U = 3.464 W/(m²·K) and 95.38% retention."], "judgeTip": "Standard deviation on U is tiny: just ±0.009 W/(m²·K) — thermal performance is super stable under cutting tolerances.", "answer": 3, "num": 11}, {"level": "Intermediate", "topic": "Two Primary Parameters to Tighten", "q": "Which two fabrication parameters does the Conclusion pinpoint as the highest priority to tighten to preserve 5G NR yield?", "options": ["PET thickness and corner fillet radius.", "Surfactant concentration and squeegee pressure.", "Slot width (ws) and glass thickness.", "Arm-length drift (Ls) and sheet-resistance scatter (Rs)."], "judgeTip": "Slot width (ws) controls the thermal budget/U-value (r = +0.996), whereas Ls and Rs govern the 3.5 GHz 5G NR yield!", "answer": 3, "num": 12}, {"level": "Hard", "topic": "Balancing Recovery vs. Bare Glass", "q": "If a skeptical judge says '−10 dB is still a lot of loss!', what is the strongest conclusion-based defense?", "options": ["−10 dB is actually stronger than bare glass by +8 dB.", "The model ignored dielectric loss so real glass will probably be 0 dB.", "It recovers +25.50 dB (2.4 GHz) and +22.14 dB (3.5 GHz) over solid Low-E while keeping 95.4% of its insulation — a 300×+ power improvement in Wi-Fi signal through a retrofitted window.", "Building codes require at least −10 dB of RF attenuation indoors."], "judgeTip": "Check the dB math: +25.5 dB = 10^(2.55) ≈ 355× more transmitted power at 2.4 GHz, and +22.14 dB ≈ 164× more power at 3.5 GHz!", "answer": 2, "num": 13}, {"level": "Hard", "topic": "Manufacturing Compliance Distinction", "q": "In the Conclusion, why is ws ≥ 0.50 mm satisfied in 96.4% of Monte Carlo samples while ligament ≥ 0.50 mm holds in 100.0%?", "options": ["Because Ls was not varied in the Monte Carlo simulation.", "Because nominal ws is 0.590 mm (only 0.090 mm = 1.8σ above 0.50 mm), whereas nominal ligament is 1.12 mm (0.62 mm = 3.1σ above 0.50 mm).", "Because the ligament is independent of Dcell and Ls.", "Because ws was forced to stay above 0.70 mm by truncation."], "judgeTip": "Pure statistics mastery! 1.8σ gives ~96.4% one-sided Gaussian tail probability, whereas >3σ gives ~99.9%+ (1000/1000 observed)!", "answer": 1, "num": 14}, {"level": "Hard", "topic": "Why 4% Budget Is Key to Claim", "q": "Why can the team NOT claim that Design C optimizes thermal retention *beyond* 95.4% while keeping cuttability?", "options": ["Because EN 673 forbids η below 4.00%.", "Because lowering η raises the U-value above bare glass.", "Because lowering η to 2% or 3% forces slot widths below the 0.50 mm mechanical cutting floor (0.293 mm and 0.441 mm).", "Because PET becomes opaque below η = 4%."], "judgeTip": "Sharp synthesis of Stage 3 into your closing defense.", "answer": 2, "num": 15}, {"level": "Hard", "topic": "Core Constraint Trade-Off", "q": "Which phrase best captures the fundamental trade-off summarized in Section 8?", "options": ["Achieving zero insertion loss by cutting 60% of the metallic film.", "A single cross-slot aperture constrained by η = 4.00% (thermal budget) and ws ≥ 0.50 mm (mechanical cuttability) must trade ~8 dB vs. bare glass to retain 95.4% insulation.", "Eliminating solar heat gain entirely by sacrificing all Wi-Fi connectivity.", "Maximizing optical glare in exchange for unlimited 28 GHz bandwidth."], "judgeTip": "That single sentence is the entire project summarized at PhD-level clarity.", "answer": 1, "num": 16}, {"level": "Hard", "topic": "Avoiding Overclaiming", "q": "Which claim would be UNSAFE / scientifically inaccurate to say in your closing pitch to the judges?", "options": ["\"Our prototype passed lab VNA testing and is ready for immediate commercial tower deployment in Cairo.\"", "\"Physical cutting trials and free-space RF measurements are our required next step.\"", "\"Monte Carlo shows 99.9% budget compliance and 91.0% strict dual-band yield.\"", "\"Our numerical design recovers 25.5 dB at 2.4 GHz and 22.1 dB at 3.5 GHz vs. solid Low-E.\""], "judgeTip": "Never overclaim experimental readiness — judges catch it instantly.", "answer": 0, "num": 17}, {"level": "Cross-Section", "topic": "Literature Link: What Makes This New", "q": "How would you concisely contrast your Conclusion's Design C with the 2026 papers in the Literature Review?", "options": ["Design C uses thicker ITO coatings than Wei 2026 for 5.4 GHz Wi-Fi.", "Unlike costly ITO narrowband (Wei 2026) or two-layer UV-laser FTO IGUs (Abdeen 2026), Design C targets dual-band 2.4/3.5 GHz on a single mechanically cut retrofit PET film at η = 4%.", "Design C replaces windows with factory IGUs to match Burnier 2017.", "Design C achieves wider bandwidth than Abdeen 2026 using a UV laser on glass."], "judgeTip": "Closing with a clean contrast to 2026 SOTA nails the 'Why does this matter?' criterion.", "answer": 1, "num": 18}, {"level": "Cross-Section", "topic": "Math Link: Solver Self-Consistency", "q": "What numerical verification checks back up the Conclusion's confidence in the reported |S21| numbers?", "options": ["Only running the script twice with different seeds.", "Confirming that the matrix determinant equals zero.", "Harmonic truncation (<0.03 dB change), basis count (<0.15 dB change), and an independent iterative FFT cross-check (0.35 / 0.65 dB).", "Comparing against a single hand-drawn plot from 2006."], "judgeTip": "Pairs Section 8 directly with Section 7's Table 9.", "answer": 2, "num": 19}, {"level": "Cross-Section", "topic": "Future Work Link: Closing the 8 dB Gap", "q": "When a judge asks 'So what is the single next step after this conclusion?', what is the best sequence to cite?", "options": ["Stopping all work since Monte Carlo already reached 99.8%.", "Immediate mass production without cutting trials.", "Switching to 28 GHz mmWave before checking 2.4 GHz.", "Controlled CNC drag-knife cutting trials on real PET Low-E film, followed by VNA free-space S21 and ASTM C1371/E903 measurements."], "judgeTip": "Hands the baton smoothly to Youssif Nader's Future Work & Validation Roadmap!", "answer": 3, "num": 20}]}, "future_work": {"title": "Future Work & Validation Roadmap (Section 9 & Limits)", "members": ["Youssif Nader"], "questions": [{"level": "Basics", "topic": "Roadmap Structure", "q": "How many prioritized steps make up the Future Work & Validation Roadmap in Section 9?", "options": ["2 optional steps.", "5 prioritized steps.", "8 steps.", "10 steps."], "judgeTip": "Memorize the 5 steps in order: 1) Geometry/Search, 2) Drag-Knife Cutting Trials, 3) Free-Space VNA RF Tests, 4) Thermal/Solar ASTM Tests, 5) Model Extensions & Pilot Facade.", "answer": 1, "num": 1}, {"level": "Basics", "topic": "Step 1 Geometries", "q": "Which alternative aperture topologies are suggested in Step 1 to narrow the ~8 dB gap to bare glass?", "options": ["Solid unslotted metal sheets.", "Spiral antennas etched onto thick aluminum plates.", "Randomly punched circular holes covering 50% of the glass.", "Square loops, loaded crosses, or nested dual-resonator slots."], "judgeTip": "Also note refining the search grid by relaxing the Ls/Dcell = 0.96 upper boundary while keeping safe metal ligaments!", "answer": 3, "num": 2}, {"level": "Basics", "topic": "Step 2 Cutting Variables", "q": "Which three CNC plotter settings must be tuned during Step 2's drag-knife cutting trials?", "options": ["Furnace temperature, cooling rate, and vacuum pressure.", "Horn antenna gain, sweep speed, and gating window.", "Laser wavelength, pulse duration, and focal depth.", "Blade angle, offset, and down-force."], "judgeTip": "Goal: clean through-cut of coating + PET + PSA *without* scoring the release liner, plus tear-free weeding across the 1.12 mm ligaments.", "answer": 3, "num": 3}, {"level": "Basics", "topic": "Step 3 RF Measurement Setup", "q": "What measurement method is planned in Step 3 to validate computed S21 from 1 to 5 GHz?", "options": ["Two-port VNA free-space measurements with horn antennas and time-domain gating.", "An optical spectrophotometer scanning 1–5 GHz.", "A handheld Wi-Fi analyzer app inside an elevator.", "Direct coaxial soldering onto the glass pane."], "judgeTip": "Time-domain gating removes unwanted room reflections and multipath; large sample size suppresses edge diffraction!", "answer": 0, "num": 4}, {"level": "Basics", "topic": "Step 4 Thermal Standard", "q": "Which standard and instrument validate the estimated room-side emissivity (ε_eff = 0.110) in Step 4?", "options": ["ASTM E903 using a vector network analyzer.", "ITU-R P.2040-4 using a multimeter.", "ASTM C1371 using FTIR reflectance or a portable emissometer.", "EN 673 using a kitchen thermometer."], "judgeTip": "Keep the two ASTM standards crystal clear: C1371 = Thermal Emissivity (ε_eff), E903 = Solar-Optical (visible transmittance & solar reflectance)!", "answer": 2, "num": 5}, {"level": "Basics", "topic": "Step 4 Solar-Optical Standard", "q": "Which standard and method measure visible transmittance and total solar reflectance in Step 4?", "options": ["ASTM C1371 via portable emissometer.", "ASTM E903 via UV-Vis-NIR spectrophotometry.", "ISO 10292 via drag-knife plotter.", "ECP 305 via free-space horn antennas."], "judgeTip": "UV-Vis-NIR checks that the retrofit film keeps good daylight transparency and solar heat rejection.", "answer": 1, "num": 6}, {"level": "Intermediate", "topic": "Weeding Verification", "q": "In Step 2, which physical feature of Design C must be specifically verified for tear-free weeding on a sample before cutting a full panel?", "options": ["The 6.0 mm thickness of the release liner.", "The sheet resistance of the horn antennas.", "The 1.12 mm inter-cell metal ligaments between neighboring slot tips (along with actual kerf width ws and corner fillet rf).", "The optical clarity of the 25 µm glass pane."], "judgeTip": "If a 1.12 mm metallic bridge tears during weeding, adjacent slots merge and shift resonance dramatically — which is why small coupon trials come first.", "answer": 2, "num": 7}, {"level": "Intermediate", "topic": "Step 3 Incidence Coverage", "q": "Which incidence angles and polarizations are planned for the Step 3 VNA free-space test campaign?", "options": ["Only 0° normal incidence.", "Normal and oblique incidence from 0° to 45°, covering both TE and TM polarizations.", "Only circular polarization inside an underwater tank.", "Only 60° and 75° TM polarization."], "judgeTip": "This matches Stage 4's exact matrix (0°–45°, TE/TM) so experimental curves can be overlaid directly on Figure 7!", "answer": 1, "num": 8}, {"level": "Intermediate", "topic": "Step 5 Model Extensions", "q": "Which unmodeled effects from Section 7.2 are explicitly targeted for inclusion in Step 5's extended model?", "options": ["Free-space speed of light and Planck's constant.", "Lossy glass permittivity (already modeled in Eq. 1).", "Missing PET and adhesive inside the cut slots, inner-corner fillets (rf), multi-pane IGUs, and finite-window edge effects.", "Oblique incidence TE/TM impedances (already modeled in Eq. 2)."], "judgeTip": "Smart distinction: don't say 'we'll add glass loss and oblique incidence' — those are *already* in the current solver!", "answer": 2, "num": 9}, {"level": "Intermediate", "topic": "Durability Before Pilot", "q": "Besides electromagnetic/thermal extensions, what real-world reliability checks are called out in Step 5 before building-scale retrofit trials?", "options": ["Acoustic soundproofing above 120 dB.", "Long-term adhesion and UV durability monitoring.", "Underground seismic resistance testing.", "Saltwater submarine immersion testing."], "judgeTip": "In hot-arid Cairo summers, intense UV and thermal cycling on west-facing facades can degrade PSA adhesion over years.", "answer": 1, "num": 10}, {"level": "Intermediate", "topic": "Order of Operations Logic", "q": "Why must Step 2 (drag-knife cutting trials) come BEFORE Step 3 (VNA free-space measurements)?", "options": ["Because VNA measurements can melt the vinyl plotter blade.", "Because you need cleanly cut, weeded, wet-laminated prototype panels with verified kerf width ws and fillets rf before measuring their RF transmission.", "Because cutting trials determine the ITU-R P.2040-4 glass formula.", "Because ASTM E903 requires measuring the uncut roll only."], "judgeTip": "Practical roadmap logic: fabricate & inspect coupon → laminate panel → measure RF & thermal/optical → refine model → pilot facade.", "answer": 1, "num": 11}, {"level": "Intermediate", "topic": "Why Release Liner Matters", "q": "Why is it critical NOT to score through the release liner during Step 2's CNC plotter trials?", "options": ["Scoring the liner increases the glass U-value by 2 W/(m²·K).", "Scoring the liner ruins carrier integrity, prevents clean automated weeding of the cross-shaped pieces, and makes wet-lamination handling fail.", "The release liner stays permanently attached to the window facing the room.", "Scoring the liner creates grating lobes in air at 2.4 GHz."], "judgeTip": "The liner is temporarily kept for weeding and peeled away only right before wet lamination onto the glass.", "answer": 1, "num": 12}, {"level": "Hard", "topic": "Edge Diffraction in Free-Space VNA", "q": "Why does Step 3 insist on a sample 'sufficiently large to suppress edge diffraction' during horn-antenna S21 testing?", "options": ["Because time-domain gating only works on curved glass.", "Because RF waves wrapping around the edges of a small panel bypass the slotted film and corrupt the measured insertion loss (especially for a ~ −10 dB panel!).", "Because smaller panels have higher sheet resistance Rs.", "Because horn antennas cannot transmit unless the glass is at least 10 m wide."], "judgeTip": "Great practical insight: when measuring −10 dB (or −35 dB solid Low-E!), even tiny edge leakage completely fakes your transmission reading.", "answer": 1, "num": 13}, {"level": "Hard", "topic": "Independent Solver Status (Table 9)", "q": "In Section 7.2 / Table 9, why did the independent iterative FFT solver show a 0.35 dB (2.4 GHz) and 0.65 dB (3.5 GHz) difference vs. Floquet MoM?", "options": ["Because 2.4 GHz exceeds the Nyquist frequency of the film.", "Because Floquet MoM only converges to ±5 dB.", "Because it used no sinusoidal basis functions and had not fully converged at its iteration limit.", "Because the FFT solver accidentally assumed bare glass."], "judgeTip": "Step 5 includes 'independent numerical cross-checks' (like full-wave CST/HFSS or fully converged FFT) to close that remaining verification gap.", "answer": 2, "num": 14}, {"level": "Hard", "topic": "Relaxing Ls/Dcell Safely", "q": "In Step 1, if you relax the search boundary beyond Ls/Dcell = 0.96 for Dcell = 28.0 mm, what physical failure risk increases?", "options": ["Grating lobes appear in air at 2.4 GHz.", "The glass becomes optically opaque.", "The coating budget automatically drops to 0.5%.", "The inter-cell metal ligament (Dcell − Ls = 1.12 mm at 0.96) shrinks further, risking tearing during weeding and weaker fabrication margin."], "judgeTip": "Look at the numbers: at Ls/Dcell = 0.98, ligament would drop to just 0.56 mm — leaving almost zero margin under ±0.20 mm plotter backlash!", "answer": 3, "num": 15}, {"level": "Hard", "topic": "Emissivity Validation Risk", "q": "In Step 4, what key physical simplification of the paper's U-value model will ASTM C1371 emissometry directly test?", "options": ["Whether Monte Carlo seed = 42 is truly random.", "Whether ITU-R P.2040-4 glass has εr' = 6.31 at 3.5 GHz.", "Whether drag-knife cutting shifts the 5G NR band from 3.5 to 5.0 GHz.", "Whether the real coated film's room-side emissivity (including the neglected protective hard coat and cut edges) matches the simple area-weighted estimate ε_eff = 0.110."], "judgeTip": "Remember: the paper's thin protective hard coat (~few µm) is neglected in both EM and thermal models — real emissometry catches its actual effect!", "answer": 3, "num": 16}, {"level": "Hard", "topic": "Multi-Pane IGU Extension", "q": "Why does Step 5 specifically flag extending the model to multi-pane Insulated Glazing Units (IGUs)?", "options": ["Because IGUs eliminate the need for Low-E coatings.", "Because modern commercial towers often use double-glazed IGUs with air/argon cavities, creating Fabry-Pérot reflections and different thermal resistance than single-pane glass.", "Because IGUs always have U = 5.74 W/(m²·K).", "Because IGUs cannot use the ABCD transfer-matrix method at all."], "judgeTip": "Bonus EECE point: ABCD cascades handle IGUs effortlessly by just multiplying extra air-gap and second-pane matrices!", "answer": 1, "num": 17}, {"level": "Cross-Section", "topic": "Monte Carlo Link: What to Measure in Step 2", "q": "Based on Stage 5's Pearson correlations, which exact physical drift MUST you log first during Step 2's cutting trials to protect 5G NR yield?", "options": ["Only the ambient room humidity during lamination.", "Only the color of the PET release liner.", "Only the spacing between building columns.", "Actual arm length (Ls) drift / plotter backlash (and verify supplier roll-to-roll Rs uniformity)."], "judgeTip": "Directly turns Monte Carlo statistics (Stage 5) into actionable lab QA in Step 2!", "answer": 3, "num": 18}, {"level": "Cross-Section", "topic": "Limitations Link: In-Glass Harmonics", "q": "Which Table 9 diffraction limit should guide the Step 3 oblique-incidence test campaign above ~33° at 3.5 GHz?", "options": ["A higher-order Floquet harmonic starts propagating inside the float glass above ~33° at 3.5 GHz (~27° at 3.6 GHz), while air stays grating-lobe-free.", "Design C becomes completely solid above 30°.", "No higher-order harmonics can ever exist inside float glass.", "Air grating lobes completely break the measurement above 15°."], "judgeTip": "Shows judges you understand both the experimental setup AND the electromagnetic physics behind it.", "answer": 0, "num": 19}, {"level": "Cross-Section", "topic": "Problem Link: Code & Datasheet Check", "q": "Section 4.3 mentions a practical procurement check before running Step 2/3 on a real commercial Low-E roll. What is it?", "options": ["Ignoring Rs because all Low-E films have identical conductivity.", "Asking the vendor to laser-etch the roll first.", "Checking the purchased film's exact datasheet (coating orientation, Rs, substrate thickness, and hard coat) to confirm it matches the model stack.", "Applying the film on the exterior facade facing the rain."], "judgeTip": "Real-world engineering discipline — always verify the film datasheet before cutting!", "answer": 2, "num": 20}]}}};
+
+const LETTERS = ["A", "B", "C", "D"];
+let selectedMember = null;
+let currentQuiz = null;
+let currentIdx = 0;
+let userAnswers = [];
+let startTime = null;
+
+const screenStart = document.getElementById("screen-start");
+const screenQuiz = document.getElementById("screen-quiz");
+const screenDone = document.getElementById("screen-done");
+const memberSelect = document.getElementById("memberSelect");
+const sectionPreview = document.getElementById("sectionPreview");
+const startBtn = document.getElementById("startBtn");
+const metaStudent = document.getElementById("metaStudent");
+const metaAnswered = document.getElementById("metaAnswered");
+const progressBar = document.getElementById("progressBar");
+const levelBadge = document.getElementById("levelBadge");
+const topicTag = document.getElementById("topicTag");
+const questionText = document.getElementById("questionText");
+const optionsContainer = document.getElementById("optionsContainer");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const submitBtn = document.getElementById("submitBtn");
+const warnMsg = document.getElementById("warnMsg");
+const navDots = document.getElementById("navDots");
+
+// Populate roster dropdown
+QUIZ_DATA.roster.forEach((m, idx) => {
+  const opt = document.createElement("option");
+  opt.value = idx;
+  opt.textContent = m.name;
+  memberSelect.appendChild(opt);
+});
+
+memberSelect.addEventListener("change", () => {
+  if (memberSelect.value === "") {
+    selectedMember = null;
+    sectionPreview.style.display = "none";
+    startBtn.disabled = true;
+    return;
+  }
+  selectedMember = QUIZ_DATA.roster[Number(memberSelect.value)];
+  const qz = QUIZ_DATA.quizzes[selectedMember.quizKey];
+  sectionPreview.innerHTML = `<strong>Assigned Quiz:</strong> ${qz.title}<br><span>20 English MCQs · Untimed · Results sent to Kareem</span>`;
+  sectionPreview.style.display = "block";
+  startBtn.disabled = false;
+});
+
+startBtn.addEventListener("click", () => {
+  if (!selectedMember) return;
+  currentQuiz = QUIZ_DATA.quizzes[selectedMember.quizKey];
+  userAnswers = new Array(currentQuiz.questions.length).fill(null);
+  currentIdx = 0;
+  startTime = Date.now();
+  metaStudent.textContent = `${selectedMember.name} · ${selectedMember.role}`;
+  screenStart.classList.add("hidden");
+  screenQuiz.classList.remove("hidden");
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+function renderDots() {
+  navDots.innerHTML = "";
+  currentQuiz.questions.forEach((_, i) => {
+    const d = document.createElement("button");
+    d.type = "button";
+    d.className = "dot";
+    if (userAnswers[i] !== null) d.classList.add("answered");
+    if (i === currentIdx) d.classList.add("current");
+    d.textContent = i + 1;
+    d.addEventListener("click", () => {
+      currentIdx = i;
+      warnMsg.style.display = "none";
+      renderQuestion();
+    });
+    navDots.appendChild(d);
+  });
+}
+
+function renderQuestion() {
+  const total = currentQuiz.questions.length;
+  const q = currentQuiz.questions[currentIdx];
+  const answeredCount = userAnswers.filter(a => a !== null).length;
+
+  metaAnswered.textContent = `${answeredCount} / ${total} answered`;
+  progressBar.style.width = `${((currentIdx + 1) / total) * 100}%`;
+
+  levelBadge.textContent = q.level === "Hard" ? "Hard · Boss Level" : q.level;
+  levelBadge.className = `badge badge-${q.level}`;
+  topicTag.textContent = `Q${q.num} of ${total} · ${q.topic}`;
+  questionText.textContent = q.q;
+
+  optionsContainer.innerHTML = "";
+  q.options.forEach((optText, optIdx) => {
+    const div = document.createElement("div");
+    div.className = "opt" + (userAnswers[currentIdx] === optIdx ? " selected" : "");
+    div.innerHTML = `<div class="opt-letter">${LETTERS[optIdx]}</div><div class="opt-text"></div>`;
+    div.querySelector(".opt-text").textContent = optText;
+    div.addEventListener("click", () => {
+      userAnswers[currentIdx] = optIdx;
+      warnMsg.style.display = "none";
+      renderQuestion();
+    });
+    optionsContainer.appendChild(div);
+  });
+
+  prevBtn.disabled = currentIdx === 0;
+  if (currentIdx === total - 1) {
+    nextBtn.classList.add("hidden");
+    submitBtn.classList.remove("hidden");
+  } else {
+    nextBtn.classList.remove("hidden");
+    submitBtn.classList.add("hidden");
+  }
+  renderDots();
+}
+
+prevBtn.addEventListener("click", () => {
+  if (currentIdx > 0) {
+    currentIdx--;
+    warnMsg.style.display = "none";
+    renderQuestion();
+  }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (currentIdx < currentQuiz.questions.length - 1) {
+    currentIdx++;
+    warnMsg.style.display = "none";
+    renderQuestion();
+  }
+});
+
+function buildPayload() {
+  const total = currentQuiz.questions.length;
+  const elapsedSec = Math.round((Date.now() - startTime) / 1000);
+  const tierTotals = { Basics: 0, Intermediate: 0, Hard: 0, "Cross-Section": 0 };
+  const tierScores = { Basics: 0, Intermediate: 0, Hard: 0, "Cross-Section": 0 };
+  const wrongList = [];
+  const weakTopics = [];
+
+  currentQuiz.questions.forEach((q, i) => {
+    tierTotals[q.level] = (tierTotals[q.level] || 0) + 1;
+    const chosenIdx = userAnswers[i];
+    if (chosenIdx === q.answer) {
+      tierScores[q.level] = (tierScores[q.level] || 0) + 1;
+    } else {
+      weakTopics.push(`${q.level}: ${q.topic}`);
+      wrongList.push({
+        num: q.num,
+        level: q.level,
+        topic: q.topic,
+        question: q.q,
+        studentAnswer: chosenIdx !== null ? `${LETTERS[chosenIdx]}) ${q.options[chosenIdx]}` : "(Unanswered)",
+        correctAnswer: `${LETTERS[q.answer]}) ${q.options[q.answer]}`,
+        judgeTip: q.judgeTip
+      });
+    }
+  });
+
+  const totalScore = Object.values(tierScores).reduce((a, b) => a + b, 0);
+  const pct = Math.round((totalScore / total) * 100);
+
+  // Determine weakest tier
+  let weakestTier = "None (Perfect!)";
+  let worstRatio = 1.01;
+  ["Basics", "Intermediate", "Hard", "Cross-Section"].forEach(t => {
+    const r = tierTotals[t] ? tierScores[t] / tierTotals[t] : 1;
+    if (r < worstRatio && tierTotals[t] > 0) {
+      worstRatio = r;
+      weakestTier = `${t} (${tierScores[t]}/${tierTotals[t]})`;
+    }
+  });
+
+  // Auto-generate coaching note for Kareem
+  let coachNote = "";
+  if (totalScore === total) {
+    coachNote = "Judge-ready! Scored 20/20. Ready for Round 2 timed grilling.";
+  } else if (tierScores.Basics < 5) {
+    coachNote = `Priority 1: Re-read core definitions/numbers in Basics (${tierScores.Basics}/${tierTotals.Basics}) first, then review: ` + wrongList.slice(0, 4).map(w => w.topic).join(", ");
+  } else if (tierScores.Hard < 3) {
+    coachNote = `Solid core, needs deeper judge-level defense on Hard questions (${tierScores.Hard}/${tierTotals.Hard}). Review: ` + wrongList.filter(w => w.level === "Hard" || w.level === "Cross-Section").slice(0, 4).map(w => w.topic).join(", ");
+  } else {
+    coachNote = `Strong understanding (${pct}%). Quick polish on: ` + wrongList.slice(0, 4).map(w => w.topic).join(", ");
+  }
+
+  return {
+    timestamp: new Date().toISOString(),
+    name: selectedMember.name,
+    section: currentQuiz.title,
+    totalScore,
+    maxScore: total,
+    pct,
+    basics: `${tierScores.Basics}/${tierTotals.Basics}`,
+    intermediate: `${tierScores.Intermediate}/${tierTotals.Intermediate}`,
+    hard: `${tierScores.Hard}/${tierTotals.Hard}`,
+    crossSection: `${tierScores["Cross-Section"]}/${tierTotals["Cross-Section"]}`,
+    timeMin: (elapsedSec / 60).toFixed(1),
+    weakestTier,
+    coachNote,
+    wrongCount: wrongList.length,
+    wrongQuestions: wrongList
+  };
+}
+
+submitBtn.addEventListener("click", async () => {
+  const unanswered = userAnswers.map((a, i) => a === null ? i + 1 : null).filter(x => x !== null);
+  if (unanswered.length > 0) {
+    warnMsg.textContent = `Please answer all questions before submitting. Unanswered: Q${unanswered.join(", Q")}`;
+    warnMsg.style.display = "block";
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = `<span class="spinner"></span> Submitting…`;
+
+  const payload = buildPayload();
+  localStorage.setItem("slimwave_last_submission", JSON.stringify(payload));
+
+  screenQuiz.classList.add("hidden");
+  screenDone.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  const statusBox = document.getElementById("submitStatus");
+  const fallbackWrap = document.getElementById("fallbackWrap");
+  const fallbackCode = document.getElementById("fallbackCode");
+
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE")) {
+    statusBox.className = "status-banner status-warn";
+    statusBox.innerHTML = "<strong>One small step:</strong> Auto-upload isn't linked yet. Copy the result code below and send it to Kareem on Discord/WhatsApp!";
+    fallbackCode.value = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    fallbackWrap.classList.remove("hidden");
+    return;
+  }
+
+  try {
+    // Use no-cors text/plain POST to reliably trigger Google Apps Script Web App without CORS blocking
+    await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    statusBox.className = "status-banner status-ok";
+    statusBox.innerHTML = `<strong>Done!</strong> Your submission for <strong>${selectedMember.name}</strong> was sent to Kareem's tracking sheet. Thank you!`;
+  } catch (err) {
+    statusBox.className = "status-banner status-warn";
+    statusBox.innerHTML = "<strong>Connection issue:</strong> Couldn't reach the tracking sheet automatically. Please copy the backup code below and send it to Kareem!";
+    fallbackCode.value = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    fallbackWrap.classList.remove("hidden");
+  }
+});
+
+document.getElementById("copyFallbackBtn").addEventListener("click", () => {
+  const ta = document.getElementById("fallbackCode");
+  ta.select();
+  navigator.clipboard.writeText(ta.value).then(() => {
+    const btn = document.getElementById("copyFallbackBtn");
+    btn.textContent = "Copied! Send to Kareem ✓";
+    setTimeout(() => btn.textContent = "Copy Result Code for Kareem", 2500);
+  });
+});
+</script>
+</body>
+</html>
